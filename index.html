@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sela 4 no bolso</title>
+<meta name="claude:search" content="App de estudo para o exame teórico de Sela 4 de equitação, pensada para telemóvel. Tem sessões rápidas de perguntas, resumos por tema, jogos com as regiões do cavalo, as letras e as figuras do picadeiro, um exame simulado e a reprise Preliminar 3 passo a passo. Visual de rosetas de concurso em azul, vermelho e amarelo. Quiz, flashcards, teste de equitação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: rosetas de concurso (azul-marinho, vermelho, amarelo) sobre branco de pista; a roseta é o único enfeite. */
+:root{--navy:#1b2552;--red:#d7263d;--gold:#f4b92f;--green:#1f8a5b;--bg:#f3f5fb;--card:#fff;--ink:#141a33;--mute:#5d6485;--line:#dfe3f0;--soft:#e9ecf8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1430;--card:#1a214a;--ink:#f1f3fd;--mute:#a9b0d2;--line:#2c3566;--soft:#232b5a;--navy:#0b1029}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.btn{display:block;width:100%;background:var(--red);color:#fff;font-weight:700;border-radius:14px;padding:15px 18px;text-align:center;font-size:18px}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn.gold{background:var(--gold);color:#1b2552}
+.mute{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:22px 16px 26px;border-radius:0 0 26px 26px}
+.top .in{max-width:560px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.top h1{font-size:30px}.top p{margin:6px 0 0;color:#cfd5f5;font-size:15px}
+.ros{flex:none;width:92px;height:112px}
+.inrun .top{display:none}
+</style>
+<header class="top"><div class="in">
+  <svg class="ros" viewBox="0 0 92 112" aria-hidden="true">
+    <path d="M30 70 L22 110 L36 100 L44 110 L46 72Z" fill="#d7263d"/><path d="M62 70 L70 110 L56 100 L48 110 L46 72Z" fill="#f4b92f"/>
+    <g id="petals" fill="#d7263d"></g><circle cx="46" cy="44" r="27" fill="#f4b92f"/><circle cx="46" cy="44" r="21" fill="#fff"/>
+    <text id="dleft" x="46" y="50" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="#1b2552"></text>
+    <text x="46" y="61" text-anchor="middle" font-family="Figtree,sans-serif" font-size="8" font-weight="700" fill="#1b2552" id="dlab"></text>
+  </svg>
+  <div><h1>Sela 4 no bolso</h1><p id="sub">Exame a 9 de janeiro</p></div>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:112px;padding:8px 2px;border-radius:12px;font-size:13px;font-weight:700;color:var(--mute);display:grid;justify-items:center;gap:2px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--red);background:var(--soft)}
+</style>
+<nav aria-label="Secções">
+  <button data-go="hoje"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</button>
+  <button data-go="temas"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Temas</button>
+  <button data-go="jogos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Jogos</button>
+  <button data-go="exame"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4"/></svg>Exame</button>
+  <button data-go="reprise"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20"/><path d="M12 22V9a4 4 0 0 1 4-4"/></svg>Reprise</button>
+</nav>
+
+<style>
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.tlist button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.tlist button:last-child{border:0}.tlist b{display:block;font-size:17px}
+.dot{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;background:var(--soft);color:var(--mute)}
+.dot.ok{background:var(--gold);color:#1b2552}
+.q h2{font-size:23px;margin:6px 0 16px;line-height:1.2}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;margin:9px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:500}
+.opt.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--card))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf .opt{text-align:center;font-weight:700;font-size:18px}
+.fb{border-left:5px solid var(--green);padding:10px 14px;margin:14px 0;background:var(--soft);border-radius:0 12px 12px 0}
+.fb.no{border-color:var(--red)}.fb b{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute);margin-right:6px}
+.tag.t{background:var(--gold);color:#1b2552}
+.prog{display:flex;gap:4px;margin:14px 0 4px}.prog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.prog i.g{background:var(--green)}.prog i.r{background:var(--red)}.prog i.c{background:var(--navy)}
+@media (prefers-color-scheme:dark){.prog i.c{background:#fff}}
+.note h3{font-size:19px;margin-bottom:6px}.note p{margin:0}.note{border-left:5px solid var(--gold)}
+.warn{border-left:5px solid var(--red)}
+svg.dia{display:block;width:100%;height:auto;margin:6px 0 10px}
+[data-next]{scroll-margin-bottom:104px}
+.back{font-weight:700;color:var(--red);padding:14px 0 0;display:inline-block}
+.big{font:800 54px/1 "Bricolage Grotesque",sans-serif}
+.steps button{display:flex;gap:12px;width:100%;text-align:left;padding:11px 8px;border-radius:12px;align-items:flex-start}
+.steps button[aria-pressed=true]{background:var(--soft)}
+.steps .n{flex:none;width:28px;font:800 16px "Bricolage Grotesque",sans-serif;color:var(--red)}
+.gait{font-size:13px;font-weight:700;border-radius:99px;padding:2px 8px;color:#fff;white-space:nowrap}
+.gait.p{background:#3b6fd6}.gait.t{background:var(--green)}.gait.g{background:var(--red)}
+</style>
+
+<script>
+"use strict";
+/* ---------- Conteúdo ---------- */
+const THEMES=[
+ ["hip","O cavalo por fora","Regiões, ante-mão e post-mão, esqueleto"],
+ ["pel","Pelagens","Simples, compostas e malhadas"],
+ ["seg","Segurança e picadeiro","Regras de pista, montar, exterior"],
+ ["man","Maneio","Limpeza, aparelhar, proteções, cama"],
+ ["cas","Casco e ferração","Partes do casco, ferradura, quando ferrar"],
+ ["ali","Alimentação e saúde","Ração, água, sinais de alerta"],
+ ["com","Comportamento","O que o cavalo te está a dizer"],
+ ["aju","Ajudas","Naturais, artificiais, efeitos de rédeas"],
+ ["and","Andamentos","Passo, trote, galope e a sua mecânica"],
+ ["fig","Figuras de picadeiro","Letras e figuras"],
+ ["obs","Obstáculos","Tipos, fases do salto, regras"],
+ ["dis","Disciplinas e regras","Dressage, CCE, história"]
+];
+const SRC={S1:"Manual, Sela 1",S2:"Manual, Sela 2",S3:"Manual, Sela 3",S4:"Manual, Sela 4",FEP:"Regulamentos FEP",T:"Saiu no teste modelo"};
+const Q=[];const cnt={};
+function add(t,k,q,o,a,e,s){cnt[t]=(cnt[t]||0)+1;Q.push({id:t+cnt[t],t,k,q,o,a,e,s})}
+const V=(t,q,a,e,s)=>add(t,"vf",q,null,a,e,s);
+const M=(t,q,o,e,s)=>add(t,"mc",q,o,0,e,s); // a 1.ª opção é a certa; baralha-se ao mostrar
+
+/* O cavalo por fora */
+M("hip","O que é o ante-mão?",["A metade do cavalo que vai à frente do cavaleiro","A metade que vem atrás do cavaleiro","Só a cabeça e o pescoço","Os dois membros do lado esquerdo"],"O ante-mão vai à frente do cavaleiro e também se chama simplesmente espáduas.","S1");
+M("hip","O post-mão também se designa por:",["Ancas","Espáduas","Cabos","Bípede"],"Post-mão é a metade que vem atrás do cavaleiro: as ancas.","S1");
+M("hip","O joelho do cavalo corresponde, no nosso esqueleto, ao:",["Pulso","Joelho","Cotovelo","Tornozelo"],"O joelho do cavalo é o carpo, ou seja, o nosso pulso.","S2");
+M("hip","O curvilhão do cavalo corresponde ao nosso:",["Tornozelo e calcanhar","Joelho","Pulso","Anca"],"Por isso se diz que o cavalo anda nas pontas de quatro dedos.","S2");
+V("hip","A altura do cavalo mede-se desde o casco até ao dorso.",false,"Falso no teste. A altura mede-se do chão ao garrote.","T");
+M("hip","Qual é a região mais facilmente magoada por uma sela inadequada?",["Garrote","Garupa","Codilho","Chanfro"],"O garrote lesiona-se com selas sem arcada suficiente ou instáveis.","S2");
+M("hip","A que se chamam os cabos?",["Aos segmentos dos membros abaixo do joelho e do curvilhão","Às crinas e à cauda","Às rédeas e aos loros","Aos tendões da canela"],"Os cabos são as extremidades dos membros. Contam para identificar pelagens.","S1");
+M("hip","O cilhadouro é:",["A região por onde passa a cilha","A fivela da cilha","A parte de baixo da sela","O nome antigo do xairel"],"Cilhas mal untadas ou mal apertadas ferem o cilhadouro.","S3");
+M("hip","Entre a canela e a quartela fica:",["O boleto","O codilho","O joelho","A ranilha"],"De cima para baixo: joelho, canela, boleto, quartela, casco.","S1");
+M("hip","O codilho fica entre:",["O braço e o antebraço","A canela e o boleto","A espádua e o pescoço","A coxa e o curvilhão"],"O codilho é o cotovelo do cavalo.","S1");
+M("hip","Onde ficam os machinhos?",["Sob os boletos","No topo da cabeça","Na base da cauda","Atrás das orelhas"],"São os pêlos sob os boletos. Puxá-los ajuda a pedir o pé.","S1");
+M("hip","A barra é:",["O troço do maxilar sem dentes onde assenta o bridão","Uma vara redonda de obstáculo","A parte de cima do pescoço","O osso do chanfro"],"Por não ter dentes, é aí que se mete o polegar para o cavalo abrir a boca.","S2");
+V("hip","O corpo do cavalo divide-se em cabeça e pescoço, tronco e membros.",true,"O manual diz que sim (Sela 1, Teoria). Atenção: na folha de correção do teste modelo esta frase aparece como Falsa. Pergunta ao teu instrutor qual é a resposta que conta.","S1");
+
+/* Pelagens */
+V("pel","As pelagens classificam-se em simples, compostas e malhadas.",true,"São os três grandes grupos do quadro sinóptico.","T");
+V("pel","A pelagem ruço é evolutiva.",true,"Os pêlos escuros vão sendo substituídos por brancos com a idade.","T");
+M("pel","Como é um cavalo castanho?",["Pêlos castanhos, com crinas e cabos pretos","Pêlos avermelhados, com crinas da mesma cor","Pêlos amarelos, com crinas pretas","Pêlos brancos e pretos misturados"],"Castanho é uma pelagem simples com crinas de cor diferente.","S1");
+M("pel","Como é um cavalo lazão?",["Pêlos avermelhados, crinas nunca pretas","Pêlos castanhos com crinas pretas","Pêlos creme e olhos azuis","Pêlos pretos e baços"],"No lazão os cabos também são avermelhados. Variedades: claro, comum e torrado.","S1");
+M("pel","Como se distingue um ruço muito branco de um branco verdadeiro?",["O ruço tem a pele escura, o branco tem a pele rosada","O ruço tem olhos azuis","O branco tem as crinas pretas","Não há forma de distinguir"],"O branco não tem pigmento na pele. O ruço tem sempre pele pigmentada.","S1");
+V("pel","O albinismo existe nos equinos.",false,"Não existe. Chamar albino ao branco ou ao isabel é um erro.","S1");
+M("pel","O isabel tem:",["Pêlos creme, pele rosada e olhos claros","Pêlos amarelos e crinas pretas","Pêlos vermelhos e pele escura","Malhas pretas e brancas"],"Os olhos são muito claros, geralmente azuis, e sensíveis ao sol.","S4");
+M("pel","O baio tem:",["Pêlos amarelos, com crinas e cabos pretos","Pêlos creme e olhos azuis","Pêlos castanhos e crinas castanhas","Pêlos brancos sobre pele rosada"],"Deriva do castanho: o vermelho do corpo dilui-se para amarelo.","S4");
+M("pel","Quais são as variedades do baio?",["Claro, comum, escuro e lobeiro","Azeviche e pezenho","Claro, comum e torrado","Comum e sabino"],"Lobeiro: pêlos amarelos na base e pretos nas pontas, como os lobos.","S4");
+M("pel","Quais são as variedades do preto?",["Azeviche e pezenho","Claro, comum e torrado","Comum e avinhado","Claro e lobeiro"],"Azeviche é intenso e brilhante. Pezenho é desbotado e baço.","S1");
+M("pel","Quais são as variedades do lazão?",["Claro, comum e torrado","Claro, comum e pezenho","Azeviche e pezenho","Rato, amarelo e vermelho"],"Comum é cor de canela, torrado é cor de café torrado.","S1");
+M("pel","Quais são as variedades do castanho?",["Claro, comum e pezenho","Claro, comum e torrado","Azeviche e pezenho","Comum e sabino"],"Pezenho é muito escuro, com focinho e flancos acobreados.","S1");
+M("pel","Qual destas é uma pelagem composta?",["Ruço","Castanho","Baio","Isabel"],"Compostas têm pêlos de mais de uma cor: ruço e ruão.","S1");
+M("pel","Tobiano, overo e appaloosa são pelagens:",["Malhadas","Simples unicolores","Compostas","Evolutivas"],"São as malhadas de padrão característico.","S1");
+V("pel","Os poldros pretos nascem com o pêlo acastanhado.",true,"Esse pêlo cai. A pelagem preta não é evolutiva.","S1");
+M("pel","Qual é a pelagem mais frequente na raça Lusitana?",["Ruço","Castanho","Lazão","Preto"],"O castanho é a segunda mais observada.","S1");
+M("pel","A pelagem champanhe tem:",["Pele rosa marmoreada e olhos que nascem azuis e ficam âmbar","Pele preta e olhos escuros","Crinas e cabos pretos","Malhas brancas grandes"],"É uma pelagem simples unicolor, rara.","S4");
+V("pel","Dois isabéis produzem sempre um isabel.",true,"Está assim no manual.","S4");
+M("pel","Numa pelagem simples, os pêlos do corpo são:",["De uma só cor","De duas cores misturadas","Agrupados em malhas","Brancos na cabeça e escuros no corpo"],"Dividem-se em unicolores e com crinas de cor diferente.","S1");
+
+/* Segurança e picadeiro */
+V("seg","Por razões de segurança, deve-se entrar num picadeiro sem pedir licença ou autorização.",false,"Para-se e pede-se sempre autorização antes de entrar.","T");
+V("seg","Num picadeiro, quem trabalha ou descansa a passo não tem direito a ocupar a pista.",true,"A pista fica para quem trabalha a trote e a galope.","T");
+V("seg","Quem trabalha em círculo deve dar prioridade a quem se aproxima na pista, venha de que lado vier.",true,"Regra de circulação da Sela 1.","T");
+V("seg","Durante o trabalho no picadeiro, a proteção de cabeça é obrigatória.",true,"Nenhum instruendo monta sem toque ou capacete.","T");
+M("seg","Em Portugal, dois cavaleiros cruzam-se de frente na pista. Quem cede a pista?",["Quem circula para a mão direita","Quem circula para a mão esquerda","Quem vai a passo","O mais novo"],"Circula-se pela direita, como na estrada. A pista da parede é de quem vai para a mão esquerda.","S1");
+M("seg","As ultrapassagens no picadeiro fazem-se:",["Por dentro","Entre o ultrapassado e a parede","Só a galope","Pela linha do meio"],"E devem evitar-se o mais possível.","S1");
+M("seg","Como se forma uma escola parada?",["Lado a lado, sobre a linha do meio","Em fila, ao longo da parede","Em círculo, num topo","Em fila, sobre a linha do quarto"],"Em fila há coices. Na pista impede-se a circulação.","S1");
+M("seg","No exterior, que intervalo se deixa para o cavalo da frente?",["Um comprimento de cavalo","Meio metro","Dez metros","Nenhum, vai-se lado a lado"],"Evita coices de reação.","S1");
+V("seg","Pode montar-se com calçado sem tacões.",false,"Sem tacão, o pé pode enfiar-se no estribo.","S1");
+M("seg","Para tirar um cavalo da boxe deves:",["Abrir a porta toda e passar à frente dele","Abrir só meia porta","Passar ao lado dele","Deixá-lo sair sozinho"],"Assim não ficas entalada nem encurralada.","S1");
+M("seg","Mudar de mão significa:",["Mudar o sentido em que se circula no picadeiro","Trocar as rédeas de mão","Trocar de cavalo","Passar do trote ao galope"],"Normalmente faz-se por uma diagonal.","S1");
+M("seg","Que dimensões pode ter um picadeiro de dressage?",["20x40 ou 20x60 metros","10x20 ou 20x30 metros","30x60 ou 40x80 metros","25x50 metros"],"Com letras afixadas à volta para servirem de referência.","S1");
+M("seg","Antes de montar, o comprimento dos estribos acerta-se pelo:",["Comprimento do nosso braço","Comprimento da nossa perna","Tamanho do cavalo","Número de furos do loro"],"Punho na abinha, soleira no sovaco.","S1");
+M("seg","Quais são as três formas de montar?",["Normal com estribo, a pulso e com ajuda","A passo, a trote e a galope","Pela esquerda, pela direita e por trás","Com sela, sem sela e com manta"],"Com ajuda, seguram-te a perna esquerda junto ao joelho.","S1");
+V("seg","Para montar pelo estribo ficamos ao lado da espádua, virados para a garupa.",true,"Se o cavalo avançar, ajuda-te a subir em vez de te destribar.","S1");
+M("seg","Como se pega nas rédeas?",["Polegares para cima, a rédea entra por baixo do dedo mínimo e sai por cima do indicador","Palmas para baixo, como num guiador","Com a rédea enrolada na mão","Só com o polegar e o indicador"],"Pegar à motoqueiro, com as palmas para baixo, está mal.","S1");
+M("seg","No exterior, as descidas fazem-se de preferência:",["A passo","A trote","A galope","A pé, sempre"],"E as subidas íngremes também.","S4");
+V("seg","Pode galopar-se de noite ou com nevoeiro, desde que devagar.",false,"Nunca se galopa sem visibilidade: é impossível parar de repente.","S4");
+M("seg","No exterior, a trote, deve mudar-se de diagonal mais ou menos a cada:",["Meio quilómetro","Dez metros","Cinco quilómetros","Hora"],"Para trabalhar o cavalo de forma simétrica.","S4");
+M("seg","No regresso de um passeio deves:",["Meter a passo e soltar as rédeas para o cavalo chegar seco e calmo","Galopar até à cavalariça","Trotar para arrefecer","Apear e correr ao lado"],"Os cavalos tendem a acelerar a caminho de casa.","S4");
+
+/* Maneio */
+V("man","Para tirar a cabeçada a um cavalo basta desapertar a cisgola.",false,"Desapertam-se por completo a focinheira e a cisgola.","T");
+V("man","O cavalo apenas precisa de ser limpo quando é trabalhado.",false,"A limpeza é diária. Dela dependem a saúde e o bem-estar.","T");
+V("man","A inspeção aos membros e cascos do cavalo é feita antes e após o trabalho diário.",true,"Os cascos limpam-se antes e depois do trabalho.","T");
+V("man","As caneleiras apertam-se do lado de fora e com as pontas das correias para a frente.",false,"Do lado de fora, sim, mas com as pontas viradas para trás.","T");
+M("man","Qual é a ordem certa da limpeza?",["Cascos, almofaça, cardoa, brussa","Brussa, cardoa, almofaça, cascos","Almofaça, cascos, brussa, cardoa","Cardoa, brussa, cascos, almofaça"],"Depois vêm as crinas e a cauda, a esponja e o mandil.","S2");
+M("man","Onde é que a almofaça nunca deve passar?",["Na cabeça e abaixo dos joelhos e curvilhões","No pescoço","Na garupa","No lado esquerdo"],"Só nas zonas carnudas. Onde há osso por baixo, magoa.","S2");
+M("man","Para que serve a brussa?",["Devolver o brilho e tirar o pó e a caspa","Limpar os cascos","Desembaraçar a cauda","Tirar a água depois do duche"],"Passa-se a contra-pêlo e depois a favor, limpando-a na almofaça.","S2");
+M("man","O que é a cardoa?",["Uma escova rija que tira a sujidade levantada pela almofaça","Um pano de malha","Um pente de metal","Uma esponja"],"Uma cardoa mais macia serve para crinas e cauda.","S1");
+M("man","Com que se limpam os cascos?",["Ferro de cascos","Almofaça","Raspadeira","Mandil"],"No teste aparece como limpa-cascos.","S1");
+V("man","O pente é a melhor ferramenta para desembaraçar as crinas.",false,"O pente penteia, mas parte e arranca pêlos ao desembaraçar.","S2");
+M("man","Como te aproximas de um cavalo?",["Pelo lado esquerdo, a falar com ele","Por trás, em silêncio","A correr, pela frente","Pelo lado direito, sem falar"],"Todos são mais ou menos medrosos: avisa sempre.","S1");
+M("man","A que altura deve ficar a argola onde se prende o cavalo?",["Cerca de 1,30 m","Ao nível do chão","Cerca de 50 cm","Acima de 2 m"],"Preso baixo, enrola-se na corda e entra em pânico.","S1");
+M("man","Que comprimento deve ter a corda de prisão?",["Cerca de 80 cm, o do nosso braço","Cerca de 20 cm","Cerca de 2 m","O que o cavalo quiser"],"Muito comprida enrola-se, muito curta desespera o cavalo.","S1");
+M("man","Para conduzir um cavalo à mão colocas-te:",["À esquerda, ao nível da espádua","À frente, a puxar","Atrás, a empurrar","À direita, ao nível da garupa"],"Mão direita a cerca de 15 cm da boca. Nunca puxar nem olhar de frente.","S1");
+M("man","Qual é a primeira coisa a fazer logo que se apeia?",["Desapertar a focinheira e a cilha","Tirar a sela","Dar água","Tirar a cabeçada"],"Liberta o cavalo de qualquer constrangimento.","S1");
+M("man","Que folga deve ter a cisgola?",["Deve caber uma mão","Deve caber um dedo","Nenhuma, fica justa","Dois palmos"],"Nunca pode comprimir a garganta.","S2");
+M("man","Como fica uma focinheira normal bem ajustada?",["Dois dedos abaixo dos ossos da face, com um dedo de folga","Encostada às narinas, bem apertada","Por cima do bridão, sem folga","Solta, a meio do chanfro, com uma mão de folga"],"Serve para limitar a abertura da boca, não para a fechar.","S2");
+M("man","Como se põe a sela no dorso?",["Um pouco à frente, deslizando para trás","Atrás, puxando para a frente","Diretamente no sítio, de cima","Do lado direito"],"Desliza-se da frente para trás para não revirar os pêlos.","S2");
+M("man","Com a sela no sítio, a cilha cai a cerca de:",["Uma mão-travessa dos codilhos","Um metro dos codilhos","Encostada aos codilhos","A meio da barriga"],"É o sinal de que o arreio está bem localizado.","S2");
+M("man","A altura do bridão na boca regula-se:",["Nas faceiras","Na cisgola","Na testeira","Na focinheira"],"Fica em contacto com as comissuras dos lábios, sem as repuxar.","S2");
+M("man","Com que se faz a limpeza diária dos arreios?",["Esponja húmida com sabão de glicerina","Água a ferver","Óleo de cozinha","Brussa seca"],"De tempos a tempos, limpeza a fundo e untura.","S2");
+M("man","O que protegem as cloches?",["Os talões e as ferraduras dos anteriores","As canelas e os tendões","Os boletos dos posteriores","Os joelhos"],"São as primeiras a serem postas.","S4");
+M("man","Os protetores de boleto usam-se:",["Só nos posteriores","Só nos anteriores","Nos quatro membros","Só em transporte"],"Os posteriores tocam-se um no outro com frequência.","S4");
+M("man","Por que ordem se apertam as fivelas de uma caneleira?",["Uma do meio, depois as de baixo, por fim as de cima","De cima para baixo","De baixo para cima","Tanto faz"],"Todas com o mesmo aperto, sem exagero.","S4");
+M("man","O que se usa para proteger o cavalo no transporte?",["Cloches, caneleiras altas ou ligaduras e proteção de cauda","Só um cobrejão","Apenas a cabeçada de prisão","Protetores de boleto e esporas"],"Embarque e desembarque são os momentos mais perigosos.","S4");
+M("man","De quanto em quanto tempo se renova a cama por completo?",["De 15 dias a 1 mês","Todos os dias","De 6 em 6 meses","Uma vez por ano"],"O estrume tira-se todas as manhãs.","S3");
+M("man","O que são arestins?",["Inflamações da pele nas quartelas, por excesso de humidade","Feridas no garrote","Inchaços nos codilhos","Rachas no casco"],"Vêem-se ao escovar os membros de alto a baixo.","S3");
+M("man","O que são alcançadelas?",["Feridas nos anteriores feitas pelos cascos posteriores","Feridas da cilha","Feridas da embocadura","Inchaços do dorso"],"É para as evitar que se usam cloches.","S3");
+M("man","Depois de um trabalho muito longo, o que fazes com a sela?",["Desaperto dois furos e passeio o cavalo uns minutos antes de a tirar","Tiro-a de imediato","Deixo-a até ao dia seguinte","Aperto mais a cilha"],"Tirar logo pode causar inchaço no dorso.","S3");
+M("man","Quando se untam os cascos?",["Uma ou duas vezes por semana, depois do trabalho e antes do duche","Todos os dias, antes de montar","Só no verão","Só quando o ferrador vem"],"Para não ficarem quebradiços.","S3");
+M("man","O cepilho é:",["A pequena arcada da frente da sela","A fivela do loro","A correia da garganta","O pano debaixo da sela"],"A arcada de trás chama-se patilha.","S1");
+M("man","Qual destas peças não faz parte da cabeçada?",["Loro","Cachaceira","Testeira","Faceira"],"O loro é a correia que segura o estribo à sela.","S2");
+
+/* Casco e ferração */
+M("cas","Como se chama a parede do casco?",["Taipa ou muralha","Palma","Ranilha","Períoplo"],"É a parte visível quando o pé está no chão.","S3");
+M("cas","Quanto cresce o casco?",["Cerca de 1 cm por mês","Cerca de 1 cm por ano","Cerca de 5 cm por mês","Não cresce"],"Cresce de cima para baixo, a partir da coroa.","S3");
+M("cas","O que é a ranilha?",["Uma almofada triangular que amortece os choques","A ponta da ferradura","A linha entre a taipa e a palma","Um prego da ferradura"],"Tem três sulcos: duas lacunas laterais e uma mediana.","S3");
+M("cas","O períoplo é:",["Uma fita córnea no topo da muralha que a protege com um verniz","O fundo do casco","O bordo da ferradura","A parte de trás do casco"],"Fica na transição do pêlo para o casco.","S3");
+M("cas","Da frente para trás, as zonas da taipa são:",["Pinça, ombros, quartos, talões","Talões, quartos, ombros, pinça","Palma, ranilha, pinça, talões","Coroa, taipa, palma, ranilha"],"A pinça é a ponta do pé.","S3");
+M("cas","Os pregos da ferradura chamam-se:",["Cravos","Pitões","Arpões","Rompões"],"E os furos por onde passam chamam-se craveiras.","S3");
+M("cas","Como se distingue uma ferradura da mão de uma do pé?",["A da mão tem um arpão a meio, a do pé tem dois","A da mão tem dois arpões, a do pé não tem","A da mão é maior","Pela cor"],"As da frente são mais redondas, as de trás mais oblongas.","S3");
+M("cas","De quanto em quanto tempo se ferra um cavalo?",["4 a 6 semanas, nunca mais de dois meses","Todas as semanas","De 6 em 6 meses","Só quando perde uma ferradura"],"Mesmo sem desgaste, é preciso aparar e aprumar o casco.","S3");
+M("cas","Para que servem os pitões?",["Para o cavalo não escorregar","Para segurar a ferradura ao casco","Para limpar o casco","Para medir o casco"],"Atarracham-se em roscas abertas na ferradura.","S3");
+M("cas","Como verificas se uma ferradura está bem fixa?",["Bato com o ferro de cascos: se vibra, é suspeito","Puxo-a com a mão","Molho-a com água","Vejo se brilha"],"Também se ouve a vibração no piso duro.","S3");
+M("cas","A linha branca é:",["A junção entre a taipa e a palma","A marca da ferradura","A coroa do casco","Uma risca na ranilha"],"Vê-se na face de baixo do casco.","S3");
+M("cas","Onde é que as ferraduras da frente se gastam mais?",["Na pinça","Nos talões","No ramo de dentro","Por igual"],"É por aí que a ferradura acaba por afrouxar.","S3");
+V("cas","A ferradura só é pregada na parte da frente dos ramos.",true,"Os talões têm de se poder afastar para amortecer.","S3");
+M("cas","O que acontece ao casco protegido pela ferradura?",["Continua a crescer e alonga-se, cansando os tendões","Deixa de crescer","Fica mais curto","Fica mais mole"],"Por isso se desferra, apara e volta a ferrar.","S3");
+
+/* Alimentação e saúde */
+M("ali","Em quantas refeições, no mínimo, se divide a ração diária?",["Três","Uma","Duas","Seis"],"O estômago do cavalo é relativamente pequeno.","S4");
+M("ali","Qual deve ser a refeição mais abundante?",["A da noite","A da manhã","A do meio-dia","São todas iguais"],"A da manhã, antes do trabalho, pode ser a menor.","S4");
+M("ali","Quando se dá água em relação à ração de grão?",["Antes, e nunca depois","Depois, e nunca antes","Só no fim do dia","Tanto faz"],"O ideal é ter sempre água à disposição.","S4");
+M("ali","Quanta água bebe um cavalo por dia?",["20 a 40 litros","2 a 4 litros","5 a 10 litros","Mais de 100 litros"],"Bebe-a em pequenas quantidades ao longo do dia.","S4");
+M("ali","Quais são alimentos concentrados?",["Aveia, cevada, milho e granulados","Palha e feno","Cenouras e fruta","Erva do prado"],"Grãos de cereais e alimentos industriais.","S4");
+M("ali","Palha e feno são:",["Forragens","Concentrados","Guloseimas","Complementos vitamínicos"],"São o lastro indispensável ao trânsito intestinal.","S4");
+M("ali","O que é o feno?",["Erva cortada, seca e prensada em fardos","O caule seco dos cereais","Uma mistura de grãos","Um granulado industrial"],"Feno de leguminosas (luzerna) dá-se em menor quantidade.","S4");
+V("ali","A palha é um alimento muito nutritivo.",false,"É pouco alimentícia, mas ocupa o cavalo e ajuda o intestino.","S4");
+M("ali","Quando se distribui o feno ou a palha?",["Meia hora a uma hora antes da ração","Logo a seguir à ração","Só à noite","Uma vez por semana"],"E nos intervalos entre refeições.","S4");
+M("ali","Beber pouca água pode levar a:",["Cólicas","Febre","Arestins","Aguamento"],"A compactação intestinal está na origem de muitas cólicas.","S4");
+M("ali","Orelhas quentes, ar triste e pêlo baço são sinal de:",["Febre","Fome","Sono","Alegria"],"Faz parte da verificação diária.","S4");
+V("ali","No dia de descanso o cavalo não precisa de exercício.",false,"Precisa todos os dias: cercado, passeio à mão ou guia.","S4");
+M("ali","Porque se dá a ração a horas fixas e a todos ao mesmo tempo?",["Para evitar excitação e agressões","Para poupar ração","Para os cavalos dormirem","Por tradição, sem motivo"],"Os que não comem enervam-se com os que comem.","S4");
+M("ali","Em liberdade, o cavalo pasta cerca de:",["18 horas em cada 24","2 horas por dia","6 horas por dia","Só de noite"],"Por isso a imobilidade sem comida o enerva.","S3");
+M("ali","Depois do trabalho, como se dá água fria?",["Meia dúzia de golos de cada vez","À vontade, até se saciar","Nenhuma até ao dia seguinte","Só misturada na ração"],"Beber sofregamente está ligado ao aguamento.","S3");
+M("ali","Um cavalo que não comeu a ração toda pode ter:",["Inflamação na boca ou algo pior","Apenas sono","Excesso de exercício","Nada, é sempre normal"],"É uma das coisas a verificar todos os dias.","S4");
+M("ali","O que se deve tirar todos os dias dos bebedouros?",["Palhas e grãos, que apodrecem depressa","A água toda","O sal","Nada"],"Água suja ou com cheiro leva o cavalo a beber menos.","S4");
+
+/* Comportamento */
+M("com","Em liberdade, o cavalo sobreviveu aos predadores graças:",["À capacidade de fuga","Aos dentes","Ao tamanho","À força do pescoço"],"Sentidos sempre alerta e velocidade de galope.","S4");
+M("com","Quando é surpreendido de perto, a principal defesa do cavalo é:",["Uma parelha de coices","Morder","Deitar-se","Relinchar"],"Por isso nunca se deve surpreender um cavalo.","S4");
+M("com","Porque é que o cavalo fica inquieto quando está sozinho?",["Porque é um animal de grupo","Porque tem fome","Porque tem sono","Porque não gosta de pessoas"],"Em liberdade vive em manada, com uma hierarquia.","S4");
+M("com","Orelhas móveis querem dizer que o cavalo está:",["Atento e confiante","Furioso","Com medo","Doente"],"É o sinal bom.","S4");
+M("com","Orelhas espetadas para diante:",["Está a tentar identificar algo que o intriga","Está zangado","Vai dar um coice","Está com cólica"],"Costuma esticar o pescoço nessa direção.","S4");
+M("com","Orelhas completamente deitadas para trás:",["Está furioso","Está atento","Está contente","Está a dormir"],"Ligeiramente para trás já é má cara.","S4");
+M("com","Cauda a chicotear com violência:",["Irritação e impaciência","Alegria","Sono","Fome"],"Ranger os dentes quer dizer o mesmo.","S4");
+M("com","Cauda metida entre as nádegas:",["Medo ou coice iminente","Calma","Atenção","Vontade de galopar"],"Diz-se cauda metida na caixa.","S4");
+M("com","Na boxe, raspar o chão e olhar para o flanco pode ser sinal de:",["Cólica","Fome","Brincadeira","Frio"],"Raspar o chão, só por si, é impaciência.","S4");
+M("com","Qual é a melhor recompensa para o cavalo?",["Ceder a ajuda logo que ele obedece","Um torrão de açúcar","Parar o trabalho","Um grito de alegria"],"Além das festas e da voz amiga.","S4");
+V("com","O cavalo tem grande memória, mas não mantém a atenção durante muito tempo.",true,"E avalia o cavaleiro assim que é montado.","S4");
+M("com","A birra do urso e a birra de ar aparecem em cavalos:",["Finos, pouco trabalhados e pouco acarinhados","Velhos e cansados","Que comem demasiado","Que trabalham de mais"],"A birra de ar é a aerofagia.","S4");
+M("com","O cavalo empina-se. O que fazes?",["Solto as rédeas e agarro-me ao pescoço","Puxo as rédeas com força","Salto para o chão","Inclino-me para trás"],"Agarrar as rédeas pode fazê-lo cair de costas.","S4");
+M("com","Qual das defesas é mais perigosa?",["Empinar-se, porque é feita parado","Encangochar-se, porque é em movimento","São iguais","Nenhuma é perigosa"],"A queda de costas sobre o cavaleiro é a pior.","S4");
+M("com","Um cavalo feliz é um cavalo:",["Atento, disponível e que trabalha com gosto","Excitado e cheio de guloseimas","Que faz o que quer","Que nunca é corrigido"],"Disciplina consentida, não menino mimado.","S4");
+M("com","Quando é que há mais querelas na cavalariça?",["Durante a distribuição da ração","De noite","Depois do duche","Durante a limpeza"],"Cuidado até com as guloseimas.","S4");
+
+/* Ajudas */
+V("aju","Como ajudas naturais temos: peso do corpo, pernas, mãos, voz e esporas ou esporins.",false,"As esporas são uma ajuda artificial.","T");
+V("aju","O correto emprego das ajudas permite-nos atuar, resistir e ceder.",true,"E toda a ação pressupõe uma cedência a seguir.","T");
+V("aju","Ajudas é o termo que designa os meios de que o cavaleiro se serve para comunicar com o cavalo.",true,"A palavra traz a ideia de auxílio, não de luta.","T");
+M("aju","Quais são as ajudas naturais?",["Peso do corpo, pernas, mãos e voz","Esporas e stique","Guia e chicote","Rédeas e estribos"],"São quatro.","S2");
+M("aju","Quais são as ajudas artificiais?",["Esporas ou esporins, stique ou chibata","Peso do corpo e voz","Guia e rédeas especiais","Pernas e mãos"],"Reforçam a ação das pernas.","S2");
+M("aju","Guia, chicote e rédeas especiais são ajudas:",["Complementares","Naturais","Artificiais","Laterais"],"É o terceiro grupo.","S2");
+M("aju","Para que servem as pernas?",["Para pôr o cavalo para diante","Para o travar","Para o recompensar","Para o acalmar"],"Criam e mantêm o andamento.","S2");
+M("aju","Para que servem as mãos?",["Conter ou reduzir, voltar e recompensar","Criar o andamento","Empurrar o cavalo","Manter o equilíbrio do cavaleiro"],"São as últimas ajudas a agir.","S2");
+M("aju","Em equitação não pode haver ações contínuas. Isto quer dizer que:",["Depois de atuar ou resistir, cede-se logo que o cavalo obedece","Nunca se usam as pernas","Só se monta meia hora","As rédeas andam sempre soltas"],"Tomar e ceder.","S3");
+M("aju","No efeito direto (rédea de abertura), o cavalo:",["Encurva-se para o lado para onde volta","Encurva-se para o lado oposto","Não se encurva","Recua"],"A mão desse lado abre e avança.","S3");
+M("aju","No efeito contrário (rédea de apoio), a mão:",["Apoia-se na tábua do pescoço","Afasta-se do pescoço","Sobe acima da cabeça","Larga a rédea"],"O pescoço encurva-se para o lado oposto à volta.","S3");
+M("aju","Voltar à direita com rédea de abertura. Qual é a rédea determinante?",["A direita","A esquerda","As duas","Nenhuma"],"A esquerda é a reguladora.","S3");
+M("aju","O que é a impulsão?",["O gosto do movimento para diante","A velocidade máxima","A força das mãos","O peso do cavaleiro"],"Não há equitação sem movimento para diante.","S2");
+M("aju","A perna de posição é a que:",["Recua e atua sobre as ancas","Fica junto à cilha","Fica fora do estribo","Bate no flanco"],"A perna de impulsão fica junto à cilha.","S4");
+M("aju","Qual é o lema da Sela 4 sobre o acordo das ajudas?",["As pernas precedendo as mãos","Mãos sem pernas, pernas sem mãos","Só mãos","Mãos antes das pernas"],"Mãos sem pernas é o lema da fase anterior, de independência.","S4");
+M("aju","O que é o tacto equestre?",["A capacidade de sentir e prever o cavalo e comunicar com ele","A força nas pernas","O jeito para limpar o cavalo","Saber as letras do picadeiro"],"Expressão do General L'Hotte.","S2");
+M("aju","Pernas autoritárias e mãos:",["Condescendentes","Duras","Fixas","Rápidas"],"As pernas exigem, as mãos indicam.","S1");
+M("aju","Como se pede a paragem?",["Pernas em contacto um pouco recuadas, busto sustido e dedos fechados","Puxando as rédeas para trás","Inclinando o corpo para a frente","Largando as rédeas"],"E cede-se logo que o cavalo obedece.","S1");
+M("aju","O peso do corpo é uma ajuda:",["Permanente, que prepara e confirma as outras","Artificial","Que só se usa a galope","Sem importância"],"Avisa, reforça e confirma.","S2");
+M("aju","Com as rédeas numa só mão, o cavalo volta quase só por:",["Efeitos contrários","Efeitos diretos","Voz","Esporas"],"Tradição da equitação portuguesa.","S3");
+
+/* Andamentos */
+M("and","O trote é um andamento natural:",["Saltado, simétrico, a 2 tempos, separados por um período de suspensão","Saltado, simétrico, a 2 tempos, marchado","Saltado, simétrico, a 2 tempos","Marchado, saltado, a 2 tempos, separados por um período de suspensão"],"A mais correta e mais completa é a que fala da suspensão.","T");
+M("and","O galope é um andamento natural:",["Saltado, assimétrico, a 3 tempos, seguidos de um período de suspensão","Saltado, simétrico, a 3 tempos, seguidos de um período de suspensão","Marchado, assimétrico, a 3 tempos, seguidos de um período de suspensão","Marchado, simétrico, a 3 tempos, seguidos de um período de suspensão"],"É o único assimétrico dos três.","T");
+M("and","O passo é um andamento natural:",["Marchado, simétrico, a 4 tempos","Marchado, assimétrico, a 4 tempos","Saltado, simétrico, a 3 tempos","Marchado, simétrico, a 3 tempos"],"É o que diz o manual (Sela 3). Atenção: na folha de correção do teste modelo a cruz está em assimétrico. Pergunta ao teu instrutor qual é a resposta que conta.","S3");
+M("and","As velocidades dos três andamentos andam, por alto, nos:",["7, 14 e 21 km/h","2, 5 e 10 km/h","10, 30 e 60 km/h","5, 8 e 12 km/h"],"O trote é o dobro do passo, o galope o triplo.","S3");
+M("and","Um andamento é marchado quando:",["Há sempre um membro apoiado no chão","Há um momento com os quatro membros no ar","O cavalo anda devagar","O cavaleiro vai sentado"],"O passo é o único marchado.","S3");
+M("and","Um andamento é saltado quando:",["Há um tempo de suspensão com os quatro membros no ar","Há sempre um membro no chão","O cavalo salta obstáculos","Tem quatro tempos"],"Trote e galope são saltados.","S3");
+M("and","Um andamento é simétrico quando:",["Os membros de um lado repetem os movimentos dos do outro","Tem um número par de tempos","É rápido","O cavalo vai direito"],"Passo e trote são simétricos.","S3");
+M("and","O que é um bípede?",["Um conjunto de dois membros","Um cavalo com duas cores","Um salto duplo","Uma ferradura com dois arpões"],"Pode ser lateral, diagonal, anterior ou posterior.","S3");
+M("and","No trote, o cavalo apoia os membros por:",["Pares diagonais","Pares laterais","Um de cada vez","Os quatro juntos"],"Salta de uma diagonal para a outra.","S3");
+M("and","Trotar na diagonal direita é sentar quando apoiam:",["O anterior direito e o posterior esquerdo","O anterior esquerdo e o posterior direito","Os dois anteriores","Os dois do lado direito"],"A diagonal tem o nome do anterior.","S3");
+M("and","Como se muda de diagonal no trote levantado?",["Ficando sentado dois tempos","Parando","Passando a galope","Trocando o stique de mão"],"Ou ficando de pé nos estribos dois tempos.","S3");
+M("and","Porque é que o galope é assimétrico?",["Porque o bípede de dentro ultrapassa o de fora em cada passada","Porque tem três tempos","Porque é rápido","Porque o cavalo salta"],"Por isso há galope à direita e galope à esquerda.","S3");
+M("and","Galopar para a mão direita numa volta para a direita é o galope:",["Direto","Invertido","Ao revés","Desunido"],"Para a mão contrária à volta é o invertido, ou ao revés.","S3");
+M("and","Como confirmas, a olhar, para que mão o cavalo galopa?",["Vejo qual é a espádua que avança mais","Vejo a cauda","Conto as batidas","Olho para os posteriores"],"Sem te inclinares para a frente.","S3");
+M("and","Quantas batidas se ouvem no passo, em piso duro?",["Quatro","Duas","Três","Uma"],"Quatro batidas nítidas.","S3");
+M("and","Neste nível, para mudar de mão a galope numa mudança de direção:",["Mete-se a trote e volta-se a sair para a mão certa","Faz-se uma passagem de mão no ar","Para-se e recua-se","Continua-se no mesmo galope"],"É mais seguro do que tentar a passagem de mão.","S3");
+M("and","O amble é:",["Uma marcha por bípedes laterais, andadura defeituosa","Um galope curto","Um trote alongado","Um salto pequeno"],"Aparece quando o passo é mal trabalhado.","S4");
+M("and","Quando se alarga o trote levantado, as pernas atuam:",["Quando o assento desce ao fundo do arreio","Quando o assento sobe","Sempre, sem parar","Nunca"],"É o momento em que estão mais livres para empurrar.","S4");
+
+/* Figuras */
+M("fig","Que letra fica no centro do picadeiro?",["X","A","C","E"],"É onde a linha do meio cruza a linha E-B.","S4");
+M("fig","A linha do meio liga as letras:",["A e C","E e B","K e M","H e F"],"E e B ficam a meio dos lados maiores.","S4");
+M("fig","A que distância dos cantos ficam as letras K, H, M e F?",["6 metros","2 metros","10 metros","14 metros"],"Num picadeiro de 20x40 seguem-se 14 m até E ou B.","T");
+M("fig","Na mudança de mão na diagonal, deixa-se a pista:",["6 metros depois do canto, na letra","A meio do lado menor","Em E ou B","Em qualquer sítio"],"E toma-se a pista 6 metros antes do canto do outro lado.","S4");
+V("fig","Na contra-passagem de mão acaba-se a circular para a mesma mão.",true,"Sai-se da pista na oblíqua e regressa-se à mesma pista.","S4");
+M("fig","A meia volta direta é:",["Um semicírculo seguido de uma oblíqua de regresso à pista","Uma oblíqua seguida de um semicírculo","Um círculo completo","Uma linha a toda a largura"],"Na invertida é ao contrário: primeiro a oblíqua.","S4");
+M("fig","Como se prepara a futura serpentina?",["Com um slalom tranquilo entre balizas","A galope em círculos","Com saltos pequenos","Parando em cada letra"],"Aprende-se a mudar de encurvação.","S3");
+M("fig","Para que servem as letras do picadeiro?",["De referência para os exercícios","Para indicar a saída","Para marcar os lugares dos cavalos","Para decorar"],"Estão afixadas na periferia.","S1");
+
+/* Obstáculos */
+M("obs","Quais são as duas grandes famílias de obstáculos?",["Artificiais ou móveis e naturais ou fixos","Altos e baixos","De madeira e de plástico","De picadeiro e de rua"],"Móveis porque caem, fixos porque não caem.","S3");
+M("obs","Os cavaletes têm:",["Menos de 50 cm","1 metro","Entre 80 cm e 1 metro","Mais de 1,20 m"],"Servem para o ensino preliminar.","S3");
+M("obs","Qual destes é um obstáculo vertical?",["Cancela","Oxer","Tríplice","Vala"],"Verticais: varas, barras, cancela, muro, cruz.","S3");
+M("obs","A ria e o oxer são obstáculos:",["Largos, não marcados","Verticais","Rasos","Largos, marcados"],"A tríplice é um largo marcado.","S3");
+M("obs","A vala e o fosso são obstáculos:",["Rasos","Verticais","Largos marcados","Fixos de campo, sempre"],"Não têm plano vertical na entrada nem na saída.","S3");
+M("obs","De que lado ficam as bandeirolas de um obstáculo?",["Branca à esquerda, vermelha à direita","Vermelha à esquerda, branca à direita","As duas à direita","Tanto faz"],"Indicam o sentido obrigatório do salto.","S3");
+M("obs","Quais são as quatro fases do salto?",["Aproximação, batida, suspensão e receção","Passo, trote, galope e salto","Preparação, ação, verificação e festa","Partida, corrida, salto e paragem"],"Do ponto de vista do cavaleiro.","S4");
+M("obs","Na suspensão, o cavaleiro deve estar:",["Ainda mais inclinado à frente, acompanhando o cavalo","Sentado no fundo do arreio","Inclinado para trás","De pé, com os joelhos esticados"],"Peso nos calcanhares e na barriga das pernas.","S4");
+M("obs","O que se faz sempre antes de saltar um percurso?",["Reconhece-se o percurso a pé","Galopa-se à volta dos obstáculos","Salta-se o último obstáculo","Mede-se a altura com um stique"],"Para ver os obstáculos e fixar o traçado.","S4");
+M("obs","Nesta fase, os obstáculos abordam-se:",["Perpendicularmente e ao meio","De través","A uma ponta","Na volta"],"Com algumas passadas a direito antes e depois.","S4");
+M("obs","O que é uma furta?",["O cavalo passa ao lado do obstáculo","O cavalo para em frente do obstáculo","O cavalo derruba uma vara","O cavalo salta antes do tempo"],"Quando para em frente, é uma recusa.","S3");
+M("obs","O cavalo furtou-se para a direita. Como corriges?",["Paro e volto para a esquerda","Volto para a direita","Continuo a galope","Apeio"],"Corrige-se com uma volta para o lado contrário.","S3");
+V("obs","O cavaleiro deve sair para o salto antes do cavalo.",false,"Nunca. A única exceção admitida é o talude a subir.","S4");
+M("obs","Para onde se olha durante o salto?",["Para além do obstáculo, na direção do seguinte","Para o chão","Para a vara de cima","Para trás, para ver se caiu"],"Olhar para trás é um mau hábito.","S4");
+V("obs","Considera-se queda do cavalo quando a garupa toca no chão.",false,"É queda quando a espádua e a garupa tocam no chão.","T");
+V("obs","No trabalho sobre obstáculos, um duplo é constituído por dois saltos.",true,"Um triplo tem três.","T");
+M("obs","Na Tabela A, um derrube vale:",["4 pontos","1 ponto","8 pontos","Eliminação"],"A primeira desobediência também vale 4 pontos.","FEP");
+M("obs","Um obstáculo só de varas, todas no mesmo plano, é:",["Um vertical","Um oxer","Uma tríplice","Uma ria"],"Foi uma das imagens do teste modelo.","T");
+M("obs","O paddock é:",["O campo de aquecimento","O nome de um obstáculo","A última linha do percurso","O lugar do júri"],"Fazem-se lá alguns saltos fáceis antes da prova.","S4");
+M("obs","Num talude a descer, o cavaleiro deve:",["Manter o tronco na vertical e dar rédeas","Inclinar-se para a frente","Puxar as rédeas","Fechar os olhos"],"Sem tolher o pescoço do cavalo.","S4");
+M("obs","Depois da receção, se há outro obstáculo a seguir, deves:",["Reerguer o tronco e aproximar o assento do arreio, sem te sentares","Sentar-te com força","Largar as rédeas","Parar"],"Sentar pesadamente prejudica o cavalo.","S4");
+
+/* Disciplinas e regras */
+V("dis","É obrigatório, em todas as provas de dressage, montar com as duas mãos nas rédeas.",true,"As exceções são o cumprimento e a saída a passo livre.","T");
+V("dis","Durante uma prova de ensino, um conjunto que saia da pista é eliminado.",true,"Sair com os quatro membros dá eliminação.","T");
+V("dis","Durante uma prova de ensino, o cavaleiro que faz o segundo erro é desclassificado.",false,"No nível Preliminar: 1.º erro 0,5%, 2.º erro 1%, 3.º erro eliminado.","T");
+V("dis","O Concurso Completo de Equitação é constituído por prova de Ensino, prova de Fundo (corta-mato) e prova de Obstáculos.",true,"São três provas.","T");
+V("dis","É obrigatório o uso de pitons na prova de obstáculos do CCE.",false,"Os pitões são uma opção, não uma obrigação.","T");
+M("dis","Quais são as disciplinas olímpicas?",["Ensino, Obstáculos e Concurso Completo","Atrelagem, Volteio e Raides","Pólo, Corridas e Toureio","Ensino, Atrelagem e Horseball"],"São três.","S4");
+M("dis","Qual destas é federada mas não olímpica?",["Atrelagem","Ensino","Obstáculos","Concurso Completo"],"Também os raides, o volteio, o horseball, o TREC e a equitação de trabalho.","S4");
+M("dis","Qual destas não é federada?",["Corridas de cavalos","Volteio","Atrelagem","Resistência equestre"],"Corridas, pólo, circo, rodeos e toureio ficam fora da Federação.","S4");
+M("dis","Quem é considerado o pai espiritual dos mestres de equitação?",["Xenofonte","Caprilli","L'Hotte","Klimke"],"General grego que escreveu os primeiros tratados.","S4");
+M("dis","O hipismo de competição nasceu com raiz:",["Militar, na passagem do século XIX para o XX","Agrícola, na Idade Média","Circense, no século XVIII","Escolar, no século XXI"],"Como modalidade dos Jogos Olímpicos modernos.","S4");
+M("dis","A quem se deve a posição à frente, de estribos curtos?",["Ao capitão italiano Federico Caprilli","A Xenofonte","Ao General L'Hotte","A Delfim Maya"],"No final do século XIX.","S1");
+M("dis","O que permite a aprovação no exame de Sela 4?",["Obter a licença de concursista e entrar em provas oficiais","Dar aulas de equitação","Saltar 1,40 m","Comprar um cavalo"],"É a primeira grande etapa da formação.","S4");
+M("dis","Na reprise Preliminar 3, o que é obrigatório?",["Bridão","Esporas","Stique","Freio e bridão"],"As esporas são facultativas.","FEP");
+M("dis","Em dressage, usar a voz durante a prova:",["É penalizado","É obrigatório","É indiferente","Dá pontos extra"],"Desconta 0,5% de cada vez.","FEP");
+M("dis","Quantas Selas tem o programa de formação?",["Nove","Quatro","Sete","Doze"],"O Volume I vai da Sela 1 à 4.","S4");
+
+/* Resumos por tema */
+const NOTES={
+hip:[["Duas metades","Ante-mão vai à frente do cavaleiro (espáduas). Post-mão vem atrás (ancas)."],["Perna da frente, de cima para baixo","Espádua, braço, codilho, antebraço, joelho, canela, boleto, quartela, casco."],["Linha de cima","Topete, crineira, garrote, dorso, rim, garupa, cauda."],["Tu e o cavalo","O joelho dele é o teu pulso. O curvilhão dele é o teu tornozelo."],["Altura","Mede-se do chão ao garrote."]],
+pel:[["Três grupos","Simples (uma cor), compostas (mais de uma cor) e malhadas."],["Simples unicolores","Branco, preto, lazão, isabel, champanhe."],["Simples com crinas diferentes","Castanho e baio têm crinas e cabos pretos."],["Compostas","Ruço é evolutivo: vai ficando branco, mas a pele é sempre escura."],["Truque do branco","Pele rosa e olhos escuros é branco. Pele rosa e olhos azuis é isabel. Pele escura é ruço."],["Variedades","Preto: azeviche, pezenho. Lazão: claro, comum, torrado. Castanho: claro, comum, pezenho. Baio: claro, comum, escuro, lobeiro."]],
+seg:[["Entrar","Para, pede autorização, só depois entra."],["Quem tem a pista","Circula-se pela direita. A pista da parede é de quem vai para a mão esquerda. Quem vai a passo sai da pista."],["Prioridades","Círculo cede à pista. Ultrapassa-se por dentro."],["Escola parada","Lado a lado, na linha do meio. Nunca em fila."],["Equipamento","Toque sempre, botas ou polainas, calçado com tacão."],["Exterior","Descidas e subidas fortes a passo. Nunca galopar sem visibilidade nem em piso falso. Regresso a passo."]],
+man:[["Ordem da limpeza","Cascos, almofaça, cardoa, brussa, crinas e cauda, esponja, mandil."],["Almofaça","Só nas partes carnudas. Nunca na cabeça nem abaixo de joelhos e curvilhões."],["Prender","Argola a 1,30 m, corda com 80 cm, nó que se desfaz com um esticão."],["Cabeçada","Cisgola com uma mão de folga. Focinheira dois dedos abaixo do osso da face, um dedo de folga."],["Sela","Pousa-se à frente e desliza para trás. Cilha a uma mão-travessa dos codilhos. Três apertos."],["Proteções","Cloches nos anteriores. Caneleiras com fivelas por fora e pontas para trás. Protetores de boleto nos posteriores."],["Depois do trabalho","Focinheira e cilha desapertadas logo. Inspeção aos membros. Água aos golos."]],
+cas:[["Por fora","Taipa ou muralha, com pinça, ombros, quartos e talões. No topo, o períoplo."],["Por baixo","Linha branca, palma e ranilha com as suas lacunas."],["Ferradura","Dois ramos, cravos nas craveiras, arpões à frente. Mão: um arpão. Pé: dois."],["Quando ferrar","De 4 a 6 semanas, nunca mais de dois meses."],["Verificar","Fixação (bater e ouvir), desgaste (pinça) e crescimento do casco."]],
+ali:[["Refeições","Três no mínimo, a horas fixas, todos ao mesmo tempo. A maior é à noite."],["Água","20 a 40 litros por dia. Antes do grão, nunca depois."],["Concentrados","Aveia, cevada, milho e granulados."],["Forragens","Palha e feno, meia a uma hora antes da ração."],["Verificação diária","Comeu tudo? Água limpa? Fezes e urina normais? Calmo? Apoia os quatro membros? Deitado fora de horas?"]],
+com:[["Animal de fuga","Medroso, de grupo, com hierarquia. Não o surpreendas."],["Orelhas","Móveis: confiante. Para diante: curioso. Para trás: zangado. Deitadas: furioso."],["Cauda","A chicotear: irritado. Metida na caixa: medo ou coice a caminho."],["No trabalho","Recompensa a ceder a ajuda. Calma e paciência, nunca luta."],["Empinar","Solta as rédeas e agarra o pescoço."],["Cavalo feliz","Atento, disponível, com gosto no que faz."]],
+aju:[["Três grupos","Naturais: peso, pernas, mãos, voz. Artificiais: esporas, stique. Complementares: guia, chicote, rédeas especiais."],["Três verbos","Atuar, resistir, ceder."],["Quem faz o quê","Pernas põem para diante. Mãos contêm, viram e recompensam. O peso prepara e confirma."],["Rédea de abertura","Efeito direto: o cavalo encurva para onde volta."],["Rédea de apoio","Efeito contrário: a mão apoia no pescoço, o cavalo encurva para o outro lado."],["Sela 4","As pernas precedem as mãos. Perna de impulsão na cilha, perna de posição recuada."]],
+and:[["Passo","Marchado, simétrico, 4 tempos. Cerca de 7 km/h."],["Trote","Saltado, simétrico, 2 tempos separados por uma suspensão. Cerca de 14 km/h."],["Galope","Saltado, assimétrico, 3 tempos seguidos de uma suspensão. Cerca de 21 km/h."],["Palavras","Marchado: há sempre um pé no chão. Saltado: há suspensão. Simétrico: os dois lados fazem o mesmo."],["Diagonais","Diagonal direita: anterior direito e posterior esquerdo. Muda-se ficando sentado dois tempos."],["Mãos do galope","Direto: para a mão da volta. Invertido ou ao revés: para a mão contrária."]],
+fig:[["Letras do 20x40","À volta: A, K, E, H, C, M, B, F. No centro: X."],["Distâncias","Dos cantos a K, H, M, F são 6 m. Daí a E ou B são 14 m."],["Linhas","Linha do meio: de A a C. Linha do quarto: entre a do meio e a pista."],["Mudar de mão","Na diagonal, sai-se da pista 6 m depois do canto e toma-se 6 m antes do outro."],["Meias voltas","Direta: semicírculo e depois oblíqua. Invertida: oblíqua e depois semicírculo."]],
+obs:[["Famílias","Móveis (caem) e fixos (não caem)."],["Perfil","Verticais, largos (marcados como a tríplice, não marcados como o oxer e a ria) e rasos (vala, fosso)."],["Bandeirolas","Branca à esquerda, vermelha à direita."],["Fases do salto","Aproximação, batida, suspensão, receção."],["Percurso","Reconhecer a pé. Abordar perpendicular e ao meio. Olhar para o salto seguinte."],["Desobediências","Recusa: para em frente. Furta: passa ao lado."]],
+dis:[["Olímpicas","Ensino, Obstáculos, Concurso Completo."],["Federadas não olímpicas","Atrelagem, raides, volteio, horseball, TREC, equitação de trabalho, equitação adaptada."],["Não federadas","Corridas, pólo, circo, rodeos, toureio."],["Dressage","Duas mãos nas rédeas. Sair da pista elimina. Em Preliminar, o 3.º erro elimina."],["CCE","Ensino, fundo (corta-mato) e obstáculos."],["História","Xenofonte escreveu os primeiros tratados. Caprilli criou a posição à frente."]]
+};
+
+/* Regiões do cavalo: [nome, x, y] */
+const HORSE=[["Topete",306,50],["Chanfro",343,82],["Pescoço",278,92],["Garrote",241,105],["Dorso",200,110],["Garupa",142,120],["Espádua",267,137],["Peito",280,153],["Codilho",258,172],["Antebraço",265,189],["Joelho",265,206],["Canela",264,224],["Boleto",265,241],["Quartela",271,250],["Casco",269,259],["Curvilhão",158,219],["Coxa",146,178]];
+const HORSE_SVG=`<g fill="var(--soft)" stroke="var(--mute)" stroke-width="1.5" stroke-linejoin="round"><path d="M256 172 L250 205 L249 240 L253 252 L255 262 L239 262 L241 250 L239 240 L240 205 L236 174Z"/><path d="M172 172 L176 196 C178 206 186 212 184 220 L178 245 L182 254 L186 264 L168 264 L169 252 L166 244 L168 222 C160 205 158 190 156 172Z"/></g>
+<path d="M134 117 C112 128 108 165 100 205 C112 190 122 160 132 140Z" fill="var(--mute)"/>
+<path fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" d="M300 48 L305 33 L312 48 C328 54 348 74 355 92 C358 102 348 109 339 105 C326 102 318 98 312 92 C308 110 300 130 290 146 C286 154 280 162 272 168 L272 205 L270 240 L274 252 L278 262 L260 262 L262 250 L260 240 L258 205 L256 172 C230 181 190 181 160 172 L158 195 C160 205 168 212 166 220 L160 245 L164 254 L168 264 L150 264 L151 252 L148 244 L150 222 C140 205 132 185 128 165 C122 145 124 125 135 115 C160 105 200 113 235 108 C255 96 280 66 300 48Z"/>
+<path d="M298 50 C280 66 258 92 240 104" fill="none" stroke="var(--mute)" stroke-width="7" stroke-linecap="round"/><circle cx="326" cy="70" r="2.6" fill="var(--ink)"/>`;
+
+/* Picadeiro 20x40, desenhado como no teste: lado de cima M B F, esquerda C, direita A, baixo H E K */
+const ARENA=[["A",346,100],["K",290,172],["E",200,172],["H",110,172],["C",54,100],["M",110,28],["B",200,28],["F",290,28],["X",200,100]];
+
+/* Figuras: caixa 100x200, A em baixo */
+const FIGS=[
+ ["Mudar de mão na diagonal","M90 190 L90 164 L10 36 L10 12"],
+ ["Voltar na largura","M10 190 L10 100 L90 100 L90 60"],
+ ["Voltar no comprimento","M10 160 L10 190 L50 190 L50 10 L90 10 L90 40"],
+ ["Círculo","M10 190 L10 50 A40 40 0 1 1 10 50.1 L10 20"],
+ ["Meia volta direta","M10 190 L10 90 A15 15 0 0 1 40 90 L10 150 L10 176"],
+ ["Meia volta invertida","M10 190 L10 150 L40 90 A15 15 0 0 0 10 90 L10 126"],
+ ["Contra-passagem de mão","M10 190 L10 164 L50 100 L10 36 L10 12"],
+ ["Esboço de serpentina","M10 190 L10 164 Q38 100 10 36 L10 12"],
+ ["Serpentina de 3 arcos","M50 190 C104 190 104 130 50 130 C-4 130 -4 70 50 70 C104 70 104 10 50 10"]
+];
+
+/* Reprise Preliminar 3 (protocolo FEP de 2024 que veio com os testes) */
+const P3=[
+ ["A","Entrada a trote de trabalho levantado. Continuar na linha do meio sem parar.","t"],
+ ["C, C-M-B-F-A","Pista para a direita. Trote de trabalho.","t"],
+ ["A-X-C","Serpentina de 2 arcos.","t"],
+ ["H-K, K-A","Alongamento de algumas passadas. Em K, trote de trabalho sentado.","t"],
+ ["entre A-F","Passo médio.","p"],
+ ["F-X-H, H","Passo médio deixando o cavalo alongar o pescoço com as rédeas compridas. Em H, ajustar as rédeas.","p"],
+ ["entre H-C","Trote de trabalho levantado.","t"],
+ ["B-E","Meio círculo de 20 m em trote sentado.","t"],
+ ["antes de E","Galope de trabalho para a mão direita.","g"],
+ ["E-H-C-M","Galope de trabalho.","g"],
+ ["M-F, F-A","Alongamento de algumas passadas. De F a A, galope de trabalho.","g"],
+ ["entre A-K","Trote de trabalho.","t"],
+ ["K-X-M, M","Mudar de mão em trote levantado, mostrando o alongamento de algumas passadas. Em M, trote de trabalho sentado.","t"],
+ ["entre M-C","Galope de trabalho para a mão esquerda.","g"],
+ ["H-M, M-C-H","Meio círculo de 20 m. Galope de trabalho.","g"],
+ ["H-K, K","Alongamento de algumas passadas. Em K, galope de trabalho.","g"],
+ ["entre K-A","Trote de trabalho.","t"],
+ ["F, F-K, K","Trote levantado. Meio círculo de 20 m deixando o cavalo alongar o pescoço com as rédeas compridas. Em K, ajustar as rédeas e trote sentado.","t"],
+ ["A, X","Tomar a linha do meio. Em X, paragem progressiva e cumprimento. Sair por A a passo livre.","p"]
+];
+const A60={A:[50,292],K:[8,268],V:[8,220],E:[8,150],S:[8,80],H:[8,32],C:[50,8],M:[92,32],R:[92,80],B:[92,150],P:[92,220],F:[92,268],X:[50,150]};
+
+/* ---------- Estado ---------- */
+const KEY="sela4-v1";let S={box:{},days:[],best:0};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.box)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const EXAM=new Date(2027,0,9);
+const daysLeft=()=>{const n=new Date();return Math.round((EXAM-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const $=s=>document.querySelector(s);const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+
+/* perguntas de desenho, geradas */
+HORSE.forEach((h,i)=>Q.push({id:"hz"+i,t:"hip",k:"horse",i,q:"Que região é esta?",ans:h[0],pool:HORSE.map(x=>x[0]),e:"",s:i<16&&["Chanfro","Pescoço","Espádua","Joelho","Boleto","Casco","Quartela","Curvilhão","Garupa","Garrote"].includes(h[0])?"T":"S1"}));
+ARENA.forEach((h,i)=>Q.push({id:"az"+i,t:"fig",k:"arena",i,q:"Que letra falta aqui?",ans:h[0],pool:ARENA.map(x=>x[0]),e:"",s:"T"}));
+FIGS.forEach((h,i)=>Q.push({id:"fz"+i,t:"fig",k:"fig",i,q:"Que figura é esta?",ans:h[0],pool:FIGS.map(x=>x[0]),e:"",s:i>3?"T":"S4"}));
+const byT=t=>Q.filter(q=>q.t===t);
+const mastery=t=>{const a=byT(t);return a.filter(q=>(S.box[q.id]||0)>=2).length/a.length};
+const overall=()=>Q.filter(q=>(S.box[q.id]||0)>=2).length/Q.length;
+
+/* ---------- Desenhos ---------- */
+function horseSvg(i){const h=HORSE[i];return `<svg class="dia" viewBox="80 20 290 256" role="img" aria-label="Cavalo de perfil com um ponto assinalado">${HORSE_SVG}<circle cx="${h[1]}" cy="${h[2]}" r="13" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="${h[1]}" cy="${h[2]}" r="5" fill="var(--red)"/></svg>`}
+function arenaSvg(i){let s=`<svg class="dia" viewBox="30 4 340 192" role="img" aria-label="Picadeiro com uma letra em falta"><rect x="70" y="40" width="260" height="120" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ ARENA.forEach((a,j)=>{const hit=j===i;s+=hit?`<rect x="${a[1]-15}" y="${a[2]-15}" width="30" height="30" rx="6" fill="var(--gold)"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#1b2552">?</text>`:`<text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${a[0]}</text>`});return s+"</svg>"}
+function figSvg(i){return `<svg class="dia" viewBox="-70 -6 240 212" style="max-height:300px" role="img" aria-label="Figura desenhada num picadeiro"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs><rect x="0" y="0" width="100" height="200" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M50 0V200" stroke="var(--line)" stroke-dasharray="5 5"/><text x="-14" y="106" font-size="13" fill="var(--mute)" text-anchor="middle">E</text><text x="114" y="106" font-size="13" fill="var(--mute)" text-anchor="middle">B</text><path d="${FIGS[i][1]}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/></svg>`}
+
+/* ---------- Motor de perguntas ---------- */
+let run=null;
+function start(list,title,mode,back){run={list,title,mode,back:back||"hoje",i:0,res:[],t0:Date.now()};show()}
+function show(){
+ document.body.classList.add("inrun");
+ const r=run,q=r.list[r.i];window.scrollTo(0,0);
+ let dia="",opts;
+ if(q.k==="horse")dia=horseSvg(q.i);if(q.k==="arena")dia=arenaSvg(q.i);if(q.k==="fig")dia=figSvg(q.i);
+ if(q.k==="vf")opts=[["Verdadeiro",q.a===true],["Falso",q.a===false]];
+ else if(q.k==="mc")opts=shuf(q.o.map((o,j)=>[o,j===0]));
+ else opts=shuf([[q.ans,true]].concat(pick(q.pool.filter(x=>x!==q.ans),3).map(x=>[x,false])));
+ r.opts=opts;r.done=false;
+ const th=THEMES.find(t=>t[0]===q.t)[1];
+ app.innerHTML=`<button class="back" data-quit>Sair</button>
+ <div class="prog">${r.list.map((_,j)=>`<i class="${j<r.res.length?(r.res[j]?"g":"r"):j===r.i?"c":""}"></i>`).join("")}</div>
+ <p class="mute" style="margin:0">${esc(r.title)}, pergunta ${r.i+1} de ${r.list.length}</p>
+ <section class="q card"><span class="tag">${esc(th)}</span>${q.s==="T"?'<span class="tag t">Saiu no teste modelo</span>':""}
+ <h2>${esc(q.q)}</h2>${dia}
+ <div class="${q.k==="vf"?"vf":""}">${opts.map((o,j)=>`<button class="opt" data-ans="${j}">${esc(o[0])}</button>`).join("")}</div>
+ <div id="fb"></div></section>`;
+}
+function answer(j){
+ const r=run,q=r.list[r.i];if(r.done)return;r.done=true;
+ const ok=r.opts[j][1];r.res.push(ok);
+ document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(r.opts[k][1])b.classList.add("good");else if(k===j)b.classList.add("bad")});
+ const b=S.box[q.id]||0;S.box[q.id]=ok?Math.min(3,b+1):0;
+ if(!S.days.includes(today()))S.days.push(today());save();
+ const right=r.opts.find(o=>o[1])[0];
+ $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}" role="status"><b>${ok?"Certo.":"A resposta certa: "+esc(right)+"."}</b>${esc(q.e||"")}${q.e?`<br><span class="mute">Fonte: ${SRC[q.s]}</span>`:""}</div>
+ <button class="btn" data-next>${r.i+1<r.list.length?"Seguinte":"Ver resultado"}</button>`;
+ const nb=$("[data-next]");nb.focus({preventScroll:true});nb.scrollIntoView({block:"end",behavior:"smooth"});
+}
+function finish(){
+ const r=run,n=r.res.filter(Boolean).length,p=Math.round(100*n/r.list.length);
+ const wrong=r.list.filter((_,i)=>!r.res[i]);
+ if(r.mode==="exam"&&p>S.best){S.best=p;save()}
+ const min=Math.max(1,Math.round((Date.now()-r.t0)/6e4));
+ app.innerHTML=`<section class="card" style="text-align:center"><p class="mute" style="margin:0">${esc(r.title)}</p><div class="big" style="margin:10px 0">${n}/${r.list.length}</div>
+ <p style="margin:0 0 4px"><b>${p}%</b> em ${min} min</p><p class="mute" style="margin:0 0 16px">${p>=90?"Estás pronta para isto.":p>=70?"Bom ritmo. Revê as que falharam.":"Ainda há matéria por assentar. Lê o resumo do tema e repete."}</p>
+ ${wrong.length?`<button class="btn" data-retry>Repetir as ${wrong.length} que falhei</button><div style="height:10px"></div>`:""}
+ <button class="btn alt" data-go="${r.back}">Voltar</button></section>
+ ${wrong.length?`<section class="card"><h3 style="margin-bottom:8px">Para rever</h3>${wrong.map(q=>`<p style="margin:10px 0"><b>${esc(q.q)}</b><br>${esc(q.k==="vf"?(q.a?"Verdadeiro":"Falso"):q.k==="mc"?q.o[0]:q.ans)}${q.e?". "+esc(q.e):""}</p>`).join("")}</section>`:""}`;
+ run.wrong=wrong;window.scrollTo(0,0);
+}
+function smart(pool,n){ // primeiro as que ainda não sabes
+ return shuf(pool).sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0)).slice(0,n).sort(()=>Math.random()-.5)}
+
+/* ---------- Ecrãs ---------- */
+const V_={};
+V_.hoje=()=>{
+ const d=daysLeft(),o=overall(),next=THEMES.find(t=>mastery(t[0])<.8)||THEMES[0];
+ app.innerHTML=`<section class="card"><h2 style="font-size:24px">5 minutos agora</h2><p class="mute" style="margin:6px 0 14px">10 perguntas, a começar pelas que ainda não sabes.</p><button class="btn" data-quick>Começar sessão rápida</button></section>
+ <section class="card"><div class="row"><div class="grow"><b>Matéria dominada</b></div><b>${Math.round(o*100)}%</b></div><div class="bar" style="margin:8px 0 6px"><i style="width:${o*100}%"></i></div>
+ <p class="mute" style="margin:0">${S.days.length?`Já estudaste em ${S.days.length} ${S.days.length===1?"dia":"dias"}.`:"Uma pergunta conta como dominada quando a acertas duas vezes seguidas."}</p></section>
+ <section class="card"><p class="mute" style="margin:0">Tema para hoje</p><h2 style="font-size:22px;margin:2px 0 4px">${esc(next[1])}</h2><p class="mute" style="margin:0 0 14px">${esc(next[2])}</p><button class="btn gold" data-theme="${next[0]}">Abrir tema</button></section>
+ <section class="card warn"><h3 style="font-size:19px;margin-bottom:6px">Duas perguntas com rasteira</h3><p style="margin:0">Em duas perguntas do teste modelo, a folha de correção não bate certo com o manual: se o passo é simétrico e se o corpo do cavalo se divide em cabeça e pescoço, tronco e membros. A app segue o manual. Confirma com o teu instrutor antes do exame.</p></section>
+ <p class="mute" style="text-align:center">${d>1?`Faltam ${d} dias. Um tema por dia chega.`:d===1?"É amanhã. Faz um exame simulado e descansa.":d===0?"É hoje. Boa sorte!":"O exame já passou."}</p>`;
+};
+V_.temas=()=>{
+ app.innerHTML=`<section class="card tlist">${THEMES.map(t=>{const m=mastery(t[0]);return `<button data-theme="${t[0]}"><span class="dot ${m>=.8?"ok":""}">${m>=.8?"★":Math.round(m*100)}</span><span class="grow"><b>${esc(t[1])}</b><span class="mute">${esc(t[2])}</span></span></button>`}).join("")}</section>
+ <p class="mute" style="text-align:center">A estrela aparece quando dominas 80% do tema.</p>`;
+};
+function theme(id){
+ const t=THEMES.find(x=>x[0]===id),n=byT(id).length;
+ app.innerHTML=`<button class="back" data-go="temas">Todos os temas</button><h2 style="font-size:28px;margin:10px 0 4px">${esc(t[1])}</h2><p class="mute" style="margin:0">${n} perguntas, ${Math.round(mastery(id)*100)}% dominadas</p>
+ <div style="height:12px"></div><button class="btn" data-tquiz="${id}">Treinar este tema</button>
+ ${NOTES[id].map(x=>`<section class="card note"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></section>`).join("")}
+ <button class="btn alt" data-tquiz="${id}">Treinar este tema</button>`;
+ window.scrollTo(0,0);
+}
+V_.jogos=()=>{
+ app.innerHTML=`<section class="card"><h2 style="font-size:22px">Regiões do cavalo</h2><p class="mute" style="margin:6px 0 12px">A legenda do cavalo vale 20 pontos no teste modelo.</p><svg class="dia" viewBox="80 20 290 256" aria-hidden="true">${HORSE_SVG}</svg><button class="btn" data-game="horse">Jogar</button></section>
+ <section class="card"><h2 style="font-size:22px">Letras do picadeiro</h2><p class="mute" style="margin:6px 0 12px">Descobre a letra que falta.</p><button class="btn" data-game="arena">Jogar</button></section>
+ <section class="card"><h2 style="font-size:22px">Figuras de picadeiro</h2><p class="mute" style="margin:6px 0 12px">Reconhece a figura pelo desenho.</p><button class="btn" data-game="fig">Jogar</button></section>
+ <section class="card"><h2 style="font-size:22px">Verdadeiro ou falso</h2><p class="mute" style="margin:6px 0 12px">15 frases ao estilo do teste.</p><button class="btn" data-game="vf">Jogar</button></section>`;
+};
+V_.exame=()=>{
+ app.innerHTML=`<section class="card"><h2 style="font-size:24px">Exame simulado</h2><p style="margin:8px 0 14px">40 perguntas de todos os temas, com a mesma estrutura do teste teórico: legenda do cavalo, verdadeiro ou falso, letras e figuras do picadeiro, andamentos, obstáculos e regras.</p>
+ ${S.best?`<p style="margin:0 0 14px">O teu melhor resultado: <b>${S.best}%</b></p>`:""}<button class="btn" data-exam>Começar exame</button></section>
+ <section class="card"><h3 style="font-size:19px;margin-bottom:6px">Só o que saiu no teste modelo</h3><p class="mute" style="margin:0 0 12px">As perguntas dos testes que tinhas na pasta, com a correção.</p><button class="btn alt" data-model>Treinar estas perguntas</button></section>
+ <section class="card note"><h3>No dia</h3><p>O exame de Sela 4 tem quatro provas: maneio (prática), teoria (teste escrito da FEP), ensino (reprise Preliminar 3) e, para praticantes gerais, saltos tipo Hunter com 8 saltos isolados a 0,80 m.</p></section>`;
+};
+let p3i=0;
+V_.reprise=()=>{
+ const st=P3[p3i],hl=(st[0].match(/[A-Z]/g)||[]);
+ let s=`<svg class="dia" viewBox="-30 -12 160 324" style="max-height:330px" role="img" aria-label="Picadeiro de 20 por 60 com as letras deste movimento assinaladas"><rect x="0" y="0" width="100" height="300" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M50 0V300" stroke="var(--line)" stroke-dasharray="5 5"/>`;
+ for(const k in A60){const a=A60[k],on=hl.includes(k),x=a[0]<20?-14:a[0]>80?114:50,y=a[1]<20?-1:a[1]>280?310:a[1]+5;
+  if(k==="X"){s+=`<circle cx="50" cy="150" r="${on?9:0}" fill="var(--gold)"/><text x="50" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="${on?"#1b2552":"var(--mute)"}">X</text>`;continue}
+  s+=`${on?`<circle cx="${x}" cy="${y-5}" r="10" fill="var(--gold)"/>`:""}<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="${on?"#1b2552":"var(--mute)"}">${k}</text>`}
+ s+="</svg>";
+ const g={p:"Passo",t:"Trote",g:"Galope"};
+ app.innerHTML=`<h2 style="font-size:26px;margin:16px 0 4px">Reprise Preliminar 3</h2><p class="mute" style="margin:0">Picadeiro de 20x60, cerca de 4 minutos. Bridão obrigatório, esporas facultativas.</p>
+ <section class="card"><div class="row" style="align-items:flex-start"><div style="flex:0 0 42%">${s}</div><div class="grow"><p class="mute" style="margin:0">Movimento ${p3i+1} de ${P3.length}</p><h3 style="font-size:21px;margin:4px 0 8px">${esc(st[0])}</h3><span class="gait ${st[2]}">${g[st[2]]}</span><p style="margin:10px 0 0">${esc(st[1])}</p></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn alt" data-p3="-1" ${p3i===0?"disabled":""}>Anterior</button><button class="btn" data-p3="1" ${p3i===P3.length-1?"disabled":""}>Seguinte</button></div></section>
+ <section class="card steps">${P3.map((x,i)=>`<button data-p3go="${i}" aria-pressed="${i===p3i}"><span class="n">${i+1}</span><span class="grow"><b>${esc(x[0])}</b> <span class="gait ${x[2]}">${g[x[2]]}</span><br>${esc(x[1])}</span></button>`).join("")}</section>
+ <p class="mute">Este é o protocolo de 2024 que estava na pasta dos testes. A FEP revê as reprises de tempos a tempos: confirma com o teu instrutor que é esta a versão do teu exame.</p>`;
+};
+
+/* ---------- Navegação ---------- */
+function go(v){run=null;document.body.classList.remove("inrun");if(!V_[v])v="hoje";document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",false));
+ const b=document.querySelector(`nav [data-go="${v}"]`);if(b)b.setAttribute("aria-current","page");
+ if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);V_[v]();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);
+ else if("quick" in d)start(smart(Q,10),"Sessão rápida","quick","hoje");
+ else if(d.theme)theme(d.theme);
+ else if(d.tquiz)start(smart(byT(d.tquiz),Math.min(12,byT(d.tquiz).length)),THEMES.find(t=>t[0]===d.tquiz)[1],"theme","temas");
+ else if(d.game){const k=d.game,pool=Q.filter(q=>q.k===k);start(k==="vf"?smart(pool,15):shuf(pool).slice(0,12),{horse:"Regiões do cavalo",arena:"Letras do picadeiro",fig:"Figuras de picadeiro",vf:"Verdadeiro ou falso"}[k],"game","jogos")}
+ else if("exam" in d){const h=pick(Q.filter(q=>q.k==="horse"),6),a=pick(Q.filter(q=>q.k==="arena"),3),f=pick(Q.filter(q=>q.k==="fig"),3);
+  let rest=[];THEMES.forEach(t=>{rest=rest.concat(pick(Q.filter(q=>q.t===t[0]&&(q.k==="vf"||q.k==="mc")),t[0]==="man"||t[0]==="seg"||t[0]==="aju"||t[0]==="and"?3:2))});
+  start(h.concat(pick(rest,28),a,f),"Exame simulado","exam","exame")}
+ else if("model" in d)start(shuf(Q.filter(q=>q.s==="T")),"Teste modelo","model","exame");
+ else if(d.ans!==undefined)answer(+d.ans);
+ else if("next" in d){run.i++;run.i<run.list.length?show():finish()}
+ else if("retry" in d)start(shuf(run.wrong),"Repetição",run.mode,run.back);
+ else if("quit" in d)go(run?run.back:"hoje");
+ else if(d.p3){p3i=Math.max(0,Math.min(P3.length-1,p3i+ +d.p3));V_.reprise()}
+ else if(d.p3go!==undefined){p3i=+d.p3go;V_.reprise();window.scrollTo(0,0)}
+});
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+/* roseta e contagem */
+(function(){let p="";for(let i=0;i<14;i++){const a=i*Math.PI*2/14;p+=`<circle cx="${(46+33*Math.cos(a)).toFixed(1)}" cy="${(44+33*Math.sin(a)).toFixed(1)}" r="9"/>`}$("#petals").innerHTML=p;
+ const d=daysLeft();$("#dleft").textContent=d>=0?d:"✓";$("#dlab").textContent=d===1?"dia":d>=0?"dias":"";
+ $("#sub").textContent=d>0?"Exame a 9 de janeiro":d===0?"O exame é hoje":"Exame feito"})();
+go(location.hash.slice(1)||"hoje");
+</script>
+</body>
+</html>
