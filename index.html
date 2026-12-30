@@ -923,7 +923,7 @@ let AQ=null,askSkip=false,askY=0;
 function askCtx(){ // o que ela está a ver neste momento
  if(run&&$("[data-ans]")){const q=run.list[run.i],th=THEMES.find(t=>t[0]===q.t)[1],right=run.done?run.opts.find(o=>o[1])[0]:"";
   return{key:q.id+(run.done?"+":""),label:q.q,c:`${th}. Pergunta de treino: ${q.q}${right?` Resposta certa: ${right}. ${q.e||""}`:" (ainda por responder)"}`,
-   chips:!right?[]:q.k==="vf"||q.k==="mc"?[["Porquê?",`Porque é que a resposta é ${right}?`],["Explica melhor",`Explica melhor: ${q.q}`]]:[["O que é?",`O que é, no exame de Sela 4: ${right}?`],["Como reconheço?",`Como se reconhece: ${right}?`]]}}
+   chips:!right?[]:q.k==="vf"||q.k==="mc"?[["Porquê?",`Porque é que a resposta é ${right}?`],["Explica melhor",`Explica melhor: ${q.q}`]]:q.k==="horse"?[["Onde fica?",`Onde fica: ${right}?`]]:q.k==="arena"?[["Para que servem?","Para que servem as letras do picadeiro?"]]:q.k==="fig"?[["Como se faz?",`Como se faz: ${right}?`]]:[["O que é?",`O que é: ${right}?`],["Como reconheço?",`Como se reconhece: ${right}?`]]}}
  const st=history.state;
  if(st&&st.sub==="theme"&&LESSON[st.id]){const th=THEMES.find(t=>t[0]===st.id)[1],mid=innerHeight*.45;let k=0,best=1e9;
   document.querySelectorAll("#app .les").forEach((el,i)=>{const b=el.getBoundingClientRect(),d=b.top<=mid&&b.bottom>=mid?0:Math.min(Math.abs(b.top-mid),Math.abs(b.bottom-mid));if(d<best){best=d;k=i}});
