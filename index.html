@@ -733,10 +733,18 @@ const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("sela4-img",1);r.onup
 const idbDo=(mode,fn)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction("p",mode),q=fn(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}));
 const imgReady=idbDo("readonly",o=>o.get("img")).then(x=>{if(x)MIMG=x}).catch(()=>{});
 const okImg=x=>x&&typeof x==="object"&&Object.keys(x).length&&Object.entries(x).every(([k,v])=>FIG[k]&&Array.isArray(v)&&v.every(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)));
-async function loadPack(file){const m=$("#packmsg");try{const j=JSON.parse(await file.text());if(j.sela4!=="imagens"||!okImg(j.img))throw 0;
+async function loadPack(file){const m=$("#packmsg")||{};try{const j=JSON.parse(await file.text());if(j.sela4!=="imagens"||!okImg(j.img))throw 0;
   try{await idbDo("readwrite",o=>o.put(j.img,"img"))}catch(e){m.textContent="O telemóvel não deixou guardar as imagens. Sai do modo privado ou liberta espaço.";return}
-  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});MIMG=j.img;V_.temas()}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});MIMG=j.img;V_.temas();packSay("Pronto. As imagens do manual já aparecem nas explicações.")}
  catch(e){m.textContent="Este ficheiro não é o das imagens do manual."}}
+const packSay=t=>{const m=$("#packmsg");if(m){m.textContent=t;m.scrollIntoView({block:"center"})}};
+async function codePack(code){packSay("A carregar as imagens...");let r;
+ try{r=await fetch(String(window.SELA4_CHAT||"").replace(/\/$/,"")+"/imagens",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})})}catch(e){packSay("Sem ligação à internet. Tenta outra vez quando tiveres rede.");return}
+ if(!r.ok){packSay(r.status===403?"Esse código não está certo.":r.status===429?"Demasiadas tentativas. Espera um minuto.":"Não foi possível carregar as imagens. Tenta mais tarde.");return}
+ let b;try{b=await r.blob()}catch(e){packSay("A ligação caiu a meio. Tenta outra vez.");return}
+ await loadPack(b)}
+/* Link com código: #imagens=codigo. Sai logo do endereço. */
+function hashCode(){const m=/^#imagens=([A-Za-z0-9-]{4,60})$/.exec(location.hash);if(!m)return;history.replaceState(null,"","#temas");render();codePack(m[1])}
 const figHtml=k=>MIMG[k]?MIMG[k].map(u=>`<button class="mimg" data-zoom aria-label="Ampliar ou reduzir a imagem do manual"><img src="${u}" alt="Imagem original do manual"></button>`).join("")+`<p class="mute" style="font-size:13px;margin:4px 0 0">Imagem do manual. Toca para ampliar.</p>`:FIG[k]();
 
 /* ---------- Motor de perguntas ---------- */
@@ -829,7 +837,7 @@ function findView(text){const r=search(text);
 V_.temas=()=>{
  app.innerHTML=`<section class="card tlist">${THEMES.map(t=>{const m=mastery(t[0]);return `<button data-theme="${t[0]}"><span class="dot ${m>=.8?"ok":""}">${m>=.8?"★":Math.round(m*100)}</span><span class="grow"><b>${esc(t[1])}</b><span class="mute">${esc(t[2])}</span></span></button>`}).join("")}</section>
  <p class="mute" style="text-align:center">A estrela aparece quando dominas 80% do tema.</p>
- <section class="card"><h3 style="font-size:19px;margin-bottom:6px">Imagens do manual</h3><p class="mute" style="margin:0 0 12px">${Object.keys(MIMG).length?"Carregadas. Aparecem nas explicações e ficam só neste aparelho.":"Tens o ficheiro das imagens? Escolhe-o uma vez e passam a aparecer nas explicações. Ficam só neste aparelho."}</p><input id="pack" type="file" accept=".json,application/json" hidden><button class="btn alt" data-pack>${Object.keys(MIMG).length?"Trocar o ficheiro":"Escolher o ficheiro"}</button><p id="packmsg" role="status" style="margin:8px 0 0"></p></section>`;
+ <section class="card"><h3 style="font-size:19px;margin-bottom:6px">Imagens do manual</h3><p class="mute" style="margin:0 0 12px">${Object.keys(MIMG).length?"Carregadas. Aparecem nas explicações e ficam só neste aparelho.":"Tens o código da família? Escreve-o uma vez e as imagens passam a aparecer nas explicações."}</p>${Object.keys(MIMG).length?"":`<form class="find" data-code><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Código" aria-label="Código das imagens"><button>Carregar</button></form>`}<input id="pack" type="file" accept=".json,application/json" hidden><button class="btn alt" data-pack>${Object.keys(MIMG).length?"Trocar por um ficheiro":"Carregar de um ficheiro"}</button><p id="packmsg" role="status" style="margin:8px 0 0"></p></section>`;
 };
 function theme(id){
  const t=THEMES.find(x=>x[0]===id),n=byT(id).length,L=LESSON[id];
@@ -935,7 +943,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(z)z.classList.toggle("big");if(e.target.closest("[data-pack]"))$("#pack").click()});
 document.addEventListener("change",e=>{if(e.target.id==="pack"&&e.target.files[0])loadPack(e.target.files[0])});
 imgReady.then(()=>{if(Object.keys(MIMG).length&&!run&&location.hash==="#temas")render()});
-document.addEventListener("submit",e=>{const c=e.target.closest("[data-chat]");if(c){e.preventDefault();ask(c.querySelector("input").value.trim());return}
+document.addEventListener("submit",e=>{const k=e.target.closest("[data-code]");if(k){e.preventDefault();const v=k.querySelector("input").value.trim();if(v)codePack(v);return}
+ const c=e.target.closest("[data-chat]");if(c){e.preventDefault();ask(c.querySelector("input").value.trim());return}
  const f=e.target.closest("[data-find]");if(!f)return;e.preventDefault();const q=f.querySelector("input").value.trim();if(!q)return;
  if(history.state&&history.state.sub==="find"){try{history.replaceState({sub:"find",q},"",location.href)}catch(x){}}else sub({sub:"find",q});findView(q)});
 if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$|pages\.dev$/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
@@ -945,6 +954,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$|page
  const d=daysLeft();$("#dleft").textContent=d>=0?d:"✓";$("#dlab").textContent=d===1?"dia":d>=0?"dias":"";
  $("#sub").textContent=d>0?"Exame a 9 de janeiro":d===0?"O exame é hoje":"Exame feito"})();
 render();
+imgReady.then(hashCode);addEventListener("hashchange",hashCode);
 </script>
 </body>
 </html>
