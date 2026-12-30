@@ -54,6 +54,8 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 </div></header>
 
 <main id="app"></main>
+<button class="askb" id="askb" type="button" aria-label="Tirar uma dúvida" aria-haspopup="dialog" hidden>?</button>
+<dialog class="askd" id="askd" aria-labelledby="askt"></dialog>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -115,6 +117,15 @@ svg.dia{display:block;width:100%;height:auto;margin:6px 0 10px}
 .msg small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
 .chatbar{position:sticky;bottom:86px;background:var(--bg);padding:8px 0}
 .hit b{display:block;margin-bottom:2px}.hit{border-left:5px solid var(--navy)}
+.askb{position:fixed;right:0;bottom:36%;z-index:6;width:32px;height:52px;border-radius:14px 0 0 14px;background:var(--navy);color:#fff;font:800 20px "Bricolage Grotesque",sans-serif;opacity:.82;box-shadow:0 2px 8px #0003}
+.askb::before{content:"";position:absolute;inset:-6px 0 -6px -14px}.askb[hidden]{display:none}
+@media (prefers-color-scheme:dark){.askb{background:var(--gold);color:#1b2552}}
+.askd{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:82vh;border:0;border-radius:20px 20px 0 0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 -6px 30px #0005}
+.askd[open]{display:flex;flex-direction:column}.askd::backdrop{background:#0b102988}
+.askh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 0}.askh h2{font-size:21px;outline:0}
+.askx{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:22px;line-height:1}
+.askm{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 16px}
+.askf{padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px))}.askf .btn{margin-top:10px;padding:12px}
 .back{font-weight:700;color:var(--red);padding:14px 0 0;display:inline-block}
 .big{font:800 54px/1 "Bricolage Grotesque",sans-serif}
 .steps button{display:flex;gap:12px;width:100%;text-align:left;padding:11px 8px;border-radius:12px;align-items:flex-start}
@@ -808,7 +819,7 @@ V_.hoje=()=>{
  app.innerHTML=`<section class="card"><h2 style="font-size:24px">5 minutos agora</h2><p class="mute" style="margin:6px 0 14px">10 perguntas, a começar pelas que ainda não sabes.</p><button class="btn" data-quick>Começar sessão rápida</button>
  <div class="row" style="margin-top:16px"><div class="grow"><b>Hoje</b></div><span>${n>=GOAL?"Objetivo cumprido, "+n+" perguntas":n+" de "+GOAL+" perguntas"}</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,100*n/GOAL)}%;background:var(--gold)"></i></div></section>
  ${m?`<section class="card"><div class="row"><div class="grow"><b>Os teus erros</b><br><span class="mute">${m} ${m===1?"pergunta":"perguntas"} por acertar</span></div><button class="btn alt" style="width:auto" data-missed>Rever</button></div></section>`:""}
- <section class="card"><h2 style="font-size:22px;margin-bottom:10px">Tens uma dúvida?</h2>${CHAT_URL?`<button class="btn" data-chatopen style="margin-bottom:12px">Perguntar ao assistente</button><p class="mute" style="margin:0 0 8px">Ou procura uma palavra na matéria:</p>`:""}${FINDBOX()}<div class="chips">${["casco","pelagens","galope","limpeza","ração","orelhas"].map(c=>`<button data-chip="${c}">${c}</button>`).join("")}</div></section>
+ <section class="card"><h2 style="font-size:22px;margin-bottom:10px">Tens uma dúvida?</h2>${CHAT_URL?`<button class="btn" data-chatopen style="margin-bottom:12px">Perguntar ao assistente</button><p class="mute" style="margin:0 0 8px">Em qualquer página, toca no <b>?</b> do lado direito para perguntares sem saíres de onde estás. Ou procura uma palavra na matéria:</p>`:""}${FINDBOX()}<div class="chips">${["casco","pelagens","galope","limpeza","ração","orelhas"].map(c=>`<button data-chip="${c}">${c}</button>`).join("")}</div></section>
  <section class="card"><p class="mute" style="margin:0">Tema para hoje</p><h2 style="font-size:22px;margin:2px 0 4px">${esc(next[1])}</h2><p class="mute" style="margin:0 0 14px">${esc(next[2])}</p><button class="btn gold" data-theme="${next[0]}">Abrir tema</button></section>
  <section class="card"><div class="row"><div class="grow"><b>Matéria dominada</b></div><b>${Math.round(o*100)}%</b></div><div class="bar" style="margin:8px 0 6px"><i style="width:${o*100}%"></i></div>
  <p class="mute" style="margin:0">Já viste ${seen()} de ${Q.length} perguntas${S.days.length>1?", em "+S.days.length+" dias":""}. Uma pergunta fica dominada quando a acertas duas vezes seguidas.</p></section>
@@ -888,20 +899,62 @@ function chatView(){
  <div class="chatbar"><form class="find" data-chat><input id="cq" type="text" enterkeyhint="send" autocomplete="off" maxlength="300" placeholder="Escreve a tua pergunta" aria-label="Pergunta para o assistente" ${chBusy?"disabled":""}><button ${chBusy?"disabled":""}>Enviar</button></form></div>`;
  window.scrollTo(0,document.documentElement.scrollHeight);
 }
-async function ask(q){
- if(chBusy||!q)return;const hist=CH.slice(-4).map(m=>({role:m.role,content:m.content}));
- CH.push({role:"user",content:q});chBusy=true;chatView();
+async function sendQ(q,hist,ctx){
  let out;
  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
-  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,h:hist}),signal:ctl.signal});clearTimeout(tm);
+  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,h:hist,c:ctx||""}),signal:ctl.signal});clearTimeout(tm);
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.answer)out={content:j.answer,src:(j.sources||[]).map(x=>x.replace(/^Pergunta de treino: |^Resumo: /,"")).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)};
   else if(r.status===429)out={content:"Muitas perguntas seguidas. Espera um minuto e tenta outra vez."};
   else out={content:"O assistente não está disponível agora. Pode ter chegado ao limite gratuito de hoje. Entretanto, usa a procura por palavras na página Hoje."};
  }catch(e){out={content:navigator.onLine===false?"Estás sem internet. O assistente só funciona com rede, mas a procura por palavras e os treinos funcionam na mesma.":"Não consegui chegar ao assistente. Tenta outra vez daqui a pouco."}}
+ return out}
+async function ask(q){
+ if(chBusy||!q)return;const hist=CH.slice(-4).map(m=>({role:m.role,content:m.content}));
+ CH.push({role:"user",content:q});chBusy=true;chatView();
+ const out=await sendQ(q,hist);
  CH.push(Object.assign({role:"assistant"},out));if(CH.length>40)CH=CH.slice(-40);chBusy=false;
  if(history.state&&history.state.sub==="chat"){chatView();const i=$("#cq");if(i)i.focus({preventScroll:true})}
 }
+
+/* Dúvida rápida: abre por cima da página e fecha sem a alterar. */
+const askB=$("#askb"),askD=$("#askd");
+let AQ=null,askSkip=false,askY=0;
+function askCtx(){ // o que ela está a ver neste momento
+ if(run&&$("[data-ans]")){const q=run.list[run.i],th=THEMES.find(t=>t[0]===q.t)[1],right=run.done?run.opts.find(o=>o[1])[0]:"";
+  return{key:q.id+(run.done?"+":""),label:q.q,c:`${th}. Pergunta de treino: ${q.q}${right?` Resposta certa: ${right}. ${q.e||""}`:" (ainda por responder)"}`,
+   chips:!right?[]:q.k==="vf"||q.k==="mc"?[["Porquê?",`Porque é que a resposta é ${right}?`],["Explica melhor",`Explica melhor: ${q.q}`]]:[["O que é?",`O que é, no exame de Sela 4: ${right}?`],["Como reconheço?",`Como se reconhece: ${right}?`]]}}
+ const st=history.state;
+ if(st&&st.sub==="theme"&&LESSON[st.id]){const th=THEMES.find(t=>t[0]===st.id)[1],mid=innerHeight*.45;let k=0,best=1e9;
+  document.querySelectorAll("#app .les").forEach((el,i)=>{const b=el.getBoundingClientRect(),d=b.top<=mid&&b.bottom>=mid?0:Math.min(Math.abs(b.top-mid),Math.abs(b.bottom-mid));if(d<best){best=d;k=i}});
+  const l=LESSON[st.id][k];return{key:st.id+k,label:l.h,c:`${th}. ${l.h}: ${l.p.replace(/<[^>]+>/g,"")}`,chips:[["Explica mais simples",`Explica de forma mais simples: ${l.h}`],["Dá-me um truque",`Dá-me um truque para decorar: ${l.h}`]]}}
+ return{key:"",label:"",c:"",chips:[]}}
+function askDraw(){const a=AQ,n=a.m.length,done=n&&!a.busy;
+ askD.innerHTML=`<div class="askh"><h2 id="askt" tabindex="-1" autofocus>Qual é a tua dúvida?</h2><button class="askx" type="button" data-askclose aria-label="Fechar">×</button></div>
+ <div class="askm">${a.label?`<p class="mute" style="margin:4px 0 0">Estás em: <b>${esc(a.label)}</b></p>`:""}
+ <div class="msgs" aria-live="polite">${a.m.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}${m.src&&m.src.length?`<small>Fontes: ${esc(m.src.join("; "))}</small>`:""}</div>`).join("")}${a.busy?'<div class="msg a">A pensar…</div>':""}</div>
+ ${!n&&a.chips.length?`<div class="chips" style="margin:0 0 6px">${a.chips.map((c,i)=>`<button type="button" data-askchip="${i}">${esc(c[0])}</button>`).join("")}</div>`:""}</div>
+ <div class="askf"><form class="find" data-askform><input id="askq" type="text" enterkeyhint="send" autocomplete="off" maxlength="300" placeholder="${n?"Outra pergunta":"Escreve a tua pergunta"}" aria-label="A tua dúvida" ${a.busy?"disabled":""}><button ${a.busy?"disabled":""}>Enviar</button></form>
+ ${done?'<button class="btn" type="button" data-askclose>Já percebi, voltar</button>':'<p class="mute" style="font-size:13px;margin:8px 0 0">É uma IA e pode enganar-se. Na dúvida, confirma com o teu instrutor.</p>'}</div>`;
+ const m=askD.querySelector(".askm"),u=[...askD.querySelectorAll(".msg.u")].pop();if(u)m.scrollTop=u.offsetTop-m.offsetTop-8}
+async function askSend(q){const a=AQ;if(!q||a.busy)return;const hist=a.m.slice(-4).map(m=>({role:m.role,content:m.content}));
+ a.m.push({role:"user",content:q});a.busy=true;askDraw();const out=await sendQ(q,hist,a.c);
+ if(!out.src){const l=search(q)[0];if(l)out.content+=`\n\nO que encontrei na matéria:\n${l.h}\n${l.b}`}
+ a.busy=false;a.m.push(Object.assign({role:"assistant"},out));if(AQ===a&&askD.open)askDraw()}
+function askFit(){const v=window.visualViewport;if(!v||!askD.open)return;askD.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+"px";askD.style.maxHeight=Math.round(v.height*.86)+"px"}
+function askOpen(){const c=askCtx();if(!AQ||AQ.key!==c.key||!c.key)AQ=Object.assign({m:[],busy:false},c);
+ askY=scrollY;try{history.pushState(Object.assign({},history.state,{ask:1}),"",location.href)}catch(e){}
+ askDraw();askD.showModal();document.documentElement.style.overflow="hidden";askFit()}
+askB.addEventListener("click",askOpen);
+askD.addEventListener("click",e=>{if(e.target===askD||e.target.closest("[data-askclose]")){askD.close();return}const c=e.target.closest("[data-askchip]");if(c)askSend(AQ.chips[+c.dataset.askchip][1])});
+askD.addEventListener("submit",e=>{e.preventDefault();e.stopPropagation();askSend($("#askq").value.trim())});
+askD.addEventListener("close",()=>{document.documentElement.style.overflow="";askD.removeAttribute("style");if(history.state&&history.state.ask){askSkip=true;history.back()}scrollTo(0,askY)});
+if(window.visualViewport){visualViewport.addEventListener("resize",askFit);visualViewport.addEventListener("scroll",askFit)}
+/* O gesto de voltar atrás fecha a janela e não sai da página. */
+function askPop(){if(askSkip){askSkip=false;scrollTo(0,askY);return true}if(askD.open){askD.close();return true}return false}
+/* Nos exames e testes só aparece depois de responder. */
+function askVis(){const chat=history.state&&history.state.sub==="chat",exam=run&&(run.mode==="exam"||run.mode.startsWith("test:"))&&$("[data-ans]")&&!run.done;askB.hidden=!CHAT_URL||!!chat||!!exam}
+new MutationObserver(askVis).observe(app,{childList:true,subtree:true});
 /* ---------- Navegação ---------- */
 const view=()=>{const h=location.hash.slice(1);return V_[h]?h:"hoje"};
 function render(){run=null;document.body.classList.remove("inrun");const v=view();
@@ -914,7 +967,7 @@ function go(v){if(!V_[v])v="hoje";if(view()===v&&!(history.state&&history.state.
  try{history.pushState(null,"","#"+v)}catch(e){location.hash=v}render()}
 function sub(state){try{if(history.state&&history.state.sub==="run"&&state.sub==="run")return;history.pushState(state,"",location.href)}catch(e){}}
 function closeSub(){if(history.state&&history.state.sub){history.back()}else render()}
-addEventListener("popstate",render);
+addEventListener("popstate",()=>{if(!askPop())render()});
 function examList(){const h=pick(Q.filter(q=>q.k==="horse"),6),a=pick(Q.filter(q=>q.k==="arena"),3),f=pick(Q.filter(q=>q.k==="fig"),3).concat(pick(pq(...G_TOOLS),2),pick(pq(...G_OBS),2));
  let rest=[];THEMES.forEach(t=>{rest=rest.concat(pick(Q.filter(q=>q.t===t[0]&&(q.k==="vf"||q.k==="mc")),["man","seg","aju","and"].includes(t[0])?3:2))});
  return h.concat(shuf(rest),a,f)}
