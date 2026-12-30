@@ -126,6 +126,7 @@ svg.dia{display:block;width:100%;height:auto;margin:6px 0 10px}
 .askx{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:22px;line-height:1}
 .askm{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 16px}
 .askf{padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px))}.askf .btn{margin-top:10px;padding:12px}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--soft);font-weight:700}.prog i.s{background:var(--mute)}
 .seg{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px}.seg button{flex:1;min-width:0;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;padding:6px 2px}.seg button[aria-pressed="true"]{background:#1b2552;color:#fff}
 @media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:var(--gold);color:#1b2552}}
 .path{list-style:none;display:flex;gap:4px;padding:0;margin:16px 0 12px}.path li{flex:1;min-width:0;text-align:center}
@@ -1114,7 +1115,9 @@ const hintOf=q=>HINTS[q.k==="pic"?"p:"+q.i:({horse:"h:",arena:"a:",fig:"f:",tack
 
 /* ---------- Motor de perguntas ---------- */
 let run=null;
-function start(list,title,mode,back){run={list,title,mode,back:back||"hoje",i:0,res:[],help:new Set(),t0:Date.now()};show()}
+const isExam=m=>m==="exam"||m.startsWith("ex:")||m.startsWith("test:");
+/* late: as respostas só se corrigem ao submeter. sel guarda a opção escolhida em cada pergunta. */
+function start(list,title,mode,back,again){run={list,title,mode,back:back||"hoje",i:0,res:[],help:new Set(),t0:Date.now(),again:!!again,late:!again&&!!S.late&&isExam(mode),sel:[],all:[]};show()}
 function show(){
  document.body.classList.add("inrun");
  const r=run,q=r.list[r.i];window.scrollTo(0,0);
@@ -1123,22 +1126,32 @@ function show(){
  if(q.k==="vf")opts=[["Verdadeiro",q.a===true],["Falso",q.a===false]];
  else if(q.k==="mc")opts=shuf(q.o.map((o,j)=>[o,j===0]));
  else opts=shuf([[q.ans,true]].concat(pick(q.pool.filter(x=>x!==q.ans),3).map(x=>[x,false])));
+ if(r.late)opts=r.all[r.i]=r.all[r.i]||opts;
  r.opts=opts;r.done=false;
  const th=THEMES.find(t=>t[0]===q.t)[1];
  app.innerHTML=`<button class="back" data-quit>Sair</button>
- <div class="prog">${r.list.map((_,j)=>`<i class="${j<r.res.length?(r.res[j]?"g":"r"):j===r.i?"c":""}"></i>`).join("")}</div>
+ <div class="prog">${r.list.map((_,j)=>`<i class="${j<r.res.length?(r.res[j]?"g":"r"):j===r.i?"c":r.sel[j]!==undefined?"s":""}"></i>`).join("")}</div>
  <p class="mute" style="margin:0">${esc(r.title)}, pergunta ${r.i+1} de ${r.list.length}</p>
  <section class="q card"><span class="tag">${esc(q.sec||th)}</span><span class="tag">Sela ${sl(q)}</span>${q.s==="T"?'<span class="tag t">Saiu no teste modelo</span>':""}
  <h2>${esc(q.q)}</h2>${dia}
- <div class="${q.k==="vf"?"vf":""}">${opts.map((o,j)=>`<button class="opt" data-ans="${j}">${esc(o[0])}</button>`).join("")}</div>
- <div id="fb"></div></section>`;
+ <div class="${q.k==="vf"?"vf":""}">${opts.map((o,j)=>`<button class="opt" data-ans="${j}"${r.late?` aria-pressed="${r.sel[r.i]===j}"`:""}>${esc(o[0])}</button>`).join("")}</div>
+ <div id="fb"></div></section>${r.late?`<div class="row">${r.i?'<button class="btn alt grow" data-prev>Anterior</button>':""}<button class="btn grow" data-next>${r.i+1<r.list.length?"Seguinte":"Terminar"}</button></div><p class="mute" style="text-align:center">Podes voltar atrás e mudar. A correção aparece quando submeteres.</p>`:""}`;
 }
+function record(r,q,i,ok){const b=S.box[q.id]||0;S.box[q.id]=ok?Math.min(3,b+1):0;skRecord(q,ok,r.help.has(i),r.again);
+ if(!S.days.includes(today()))S.days.push(today());S.log[today()]=(S.log[today()]||0)+1}
+/* Antes de submeter: diz o que falta. */
+function submitView(){const r=run,miss=r.list.map((_,i)=>i).filter(i=>r.sel[i]===undefined);r.end=true;
+ app.innerHTML=`<button class="back" data-toq="${r.list.length-1}">Voltar às perguntas</button><section class="card" style="margin-top:12px"><h2 style="font-size:24px">Queres submeter?</h2><p style="margin:8px 0 14px">${miss.length?`${miss.length===1?"Falta 1 pergunta":`Faltam ${miss.length} perguntas`} por responder. Em branco conta como errada.`:`Respondeste às ${r.list.length} perguntas. Depois de submeteres já não podes mudar.`}</p>
+ ${miss.length?`<div class="chips" style="margin:0 0 14px">${miss.map(i=>`<button data-toq="${i}" aria-label="Ir para a pergunta ${i+1}">${i+1}</button>`).join("")}</div>`:""}
+ <button class="btn${miss.length?" alt":""}" data-submit>${miss.length?"Submeter mesmo assim":"Submeter o teste"}</button></section>`;window.scrollTo(0,0)}
+function submit(){const r=run;if(r.res.length)return;r.end=false;r.res=r.list.map((q,i)=>{const o=r.sel[i]!==undefined&&r.all[i][r.sel[i]],ok=!!(o&&o[1]);record(r,q,i,ok);return ok});save();finish()}
 function answer(j){
- const r=run,q=r.list[r.i];if(r.done)return;r.done=true;
+ const r=run,q=r.list[r.i];if(r.done)return;
+ if(r.late){r.sel[r.i]=j;document.querySelectorAll("[data-ans]").forEach((b,k)=>b.setAttribute("aria-pressed",k===j));return}
+ r.done=true;
  const ok=r.opts[j][1];r.res.push(ok);
  document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(r.opts[k][1])b.classList.add("good");else if(k===j)b.classList.add("bad")});
- const b=S.box[q.id]||0;S.box[q.id]=ok?Math.min(3,b+1):0;skRecord(q,ok,r.help.has(r.i),r.again);dailySave(r);
- if(!S.days.includes(today()))S.days.push(today());S.log[today()]=(S.log[today()]||0)+1;save();
+ record(r,q,r.i,ok);dailySave(r);save();
  const right=r.opts.find(o=>o[1])[0];
  $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}" role="status"><b>${ok?"Certo.":"A resposta certa: "+esc(right)+"."}</b>${esc(q.e||"")}${q.e?`<br><span class="mute">Fonte: ${SRC[q.s]}</span>`:""}</div>
  <button class="btn" data-next>${r.i+1<r.list.length?"Seguinte":"Ver resultado"}</button>`;
@@ -1146,7 +1159,7 @@ function answer(j){
 }
 function finish(){
  const r=run,n=r.res.filter(Boolean).length,p=Math.round(100*n/r.list.length);
- const wrong=r.list.filter((_,i)=>!r.res[i]);
+ const wrong=r.list.filter((_,i)=>!r.res[i]),mine=q=>{const i=r.list.indexOf(q),v=r.sel[i];return v===undefined?"Ficou em branco.":`Respondeste: ${r.all[i][v][0]}.`};
  if(r.mode==="exam"&&!r.again&&p>S.best){S.best=p;save()}
  if(r.mode.startsWith("ex:")&&!r.again){const k=r.mode.slice(3);S.exb[k]=Math.max(S.exb[k]||0,p);save()}
  if(r.mode.startsWith("test:")&&!r.again){const k=r.mode.slice(5);S.tests=S.tests||{};S.tests[k]=Math.max(S.tests[k]||0,p);save()}
@@ -1158,7 +1171,7 @@ function finish(){
  <button class="btn alt" data-quit>Voltar</button></section>
  ${r.mode==="daily"&&!r.again?dailyEnd(r):""}
  ${secs.length&&!r.again?`<section class="card"><h3 style="margin-bottom:8px">Por secção</h3>${secs.map(x=>`<p style="margin:6px 0;display:flex;justify-content:space-between;gap:12px"><span>${esc(x[0])}</span><b style="color:${x[1]===x[2]?"var(--green)":"inherit"}">${x[1]} de ${x[2]}</b></p>`).join("")}</section>`:""}
- ${wrong.length?`<section class="card"><h3 style="margin-bottom:8px">Para rever</h3>${wrong.map(q=>`<p style="margin:10px 0"><b>${esc(q.k==="horse"?"Região do cavalo":q.k==="arena"?"Letra do picadeiro":q.k==="fig"?"Figura de picadeiro":q.q)}</b><br>${esc(q.k==="vf"?(q.a?"Verdadeiro":"Falso"):q.k==="mc"?q.o[0]:q.ans)}${q.e?". "+esc(q.e):""}</p>`).join("")}</section>`:""}`;
+ ${wrong.length?`<section class="card"><h3 style="margin-bottom:8px">Para rever</h3>${wrong.map(q=>`<p style="margin:10px 0"><b>${esc(q.k==="horse"?"Região do cavalo":q.k==="arena"?"Letra do picadeiro":q.k==="fig"?"Figura de picadeiro":q.q)}</b><br>${r.late?`<span class="mute">${esc(mine(q))}</span><br>Certo: `:""}${esc(q.k==="vf"?(q.a?"Verdadeiro":"Falso"):q.k==="mc"?q.o[0]:q.ans)}${q.e?". "+esc(q.e):""}</p>`).join("")}</section>`:""}`;
  run.wrong=wrong;window.scrollTo(0,0);
 }
 function smart(pool,n){ // primeiro as que ainda não sabes
@@ -1302,6 +1315,7 @@ V_.exame=()=>{
  <button class="btn" data-exgo="${x===1?"o":"c"}">Exame de Sela ${x}</button><p class="mute" style="margin:8px 0 0">${x===1?`${examFor(1).length} perguntas de Sela 1.${best(S.exb["1o"])}`:`${examFor(x,true).length} perguntas das Selas ${x===2?"1 e 2":"1 a "+x}${x===4?", como na prova escrita da FEP: sai matéria das quatro":". Cada sela inclui as anteriores"}.${best(x===4?S.best:S.exb[x+"c"])}`}</p>
  ${x>1?`<div style="height:14px"></div><button class="btn alt" data-exgo="o">Só matéria da Sela ${x}</button><p class="mute" style="margin:8px 0 0">${examFor(x).length} perguntas, sem nada das selas anteriores.${best(S.exb[x+"o"])}</p>`:""}
  <p class="mute" style="margin:14px 0 0">Na prova escrita, a FEP dá Suficiente a partir de 60%.</p></section>
+ <section class="card"><p style="margin:0 0 8px"><b>Quando queres ver os resultados?</b></p>${segBtns("late",S.late?1:0,[[0,"Logo"],[1,"Só no fim"]])}<p class="mute" style="margin:8px 0 0">${S.late?"Como no exame: respondes a tudo, podes voltar atrás e mudar, e a correção aparece quando submeteres.":"Depois de cada resposta, vês logo se está certa e porquê."}${x===4?" Vale também para os testes em baixo.":""}</p></section>
  <section class="card"><p style="margin:0 0 8px"><b>Qual é a tua via?</b></p>${segBtns("via",S.pe,[[0,"Geral"],[1,"Só Ensino"]])}<p class="mute" style="margin:8px 0 0">${S.pe?"Praticantes de Ensino: a app deixou de mostrar perguntas de saltos e de Concurso Completo, que não saem nesse exame.":"Praticantes Gerais: inclui saltos e Concurso Completo. Na dúvida, pergunta ao teu instrutor."}</p></section>
  ${x===4?`${["Testes da FEP","Testes de treino"].map(g=>`<section class="card"><h2 style="font-size:22px;margin-bottom:4px">${g}</h2><p class="mute" style="margin:0 0 6px">${g==="Testes da FEP"?(S.pe?"O teste verdadeiro da tua via, com":"Os dois testes verdadeiros que tens, com a mesma ordem do papel. O que lá se escreve, aqui escolhe-se. No exame tens 50 minutos."):"Mesma estrutura e mesmo género de perguntas, para não decorares só as que já viste."}</p>${list.filter(t=>t.g===g).map(t=>`<button class="opt" data-test="${t.id}"><b>${esc(t.n)}</b><br><span class="mute">${esc(t.d)} ${testList(t).length} perguntas.${S.tests&&S.tests[t.id]!==undefined?` Melhor: ${S.tests[t.id]}%.`:""}</span></button>`).join("")}</section>`).join("")}
  <section class="card"><h2 style="font-size:22px;margin-bottom:4px">Mais testes na internet</h2><p class="mute" style="margin:0 0 6px">Feitos por outras pessoas e sem correção oficial. Abrem no site de origem.</p>${WEBT.map(w=>`<a class="opt" style="text-decoration:none;color:inherit" href="${w[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(w[0])}</b><br><span class="mute">${esc(w[1])}</span></a>`).join("")}</section>
@@ -1359,7 +1373,7 @@ let AQ=null,askSkip=false,askY=0;
 function askCtx(){ // o que ela está a ver neste momento
  if(run&&$("[data-ans]")){const q=run.list[run.i],th=THEMES.find(t=>t[0]===q.t)[1],sure=run.opts.find(o=>o[1])[0],right=run.done?sure:"";
   return{key:q.id+(run.done?"+":""),label:q.q,c:`${th}. Pergunta de treino: ${q.q}${right?` Resposta certa: ${right}. ${q.e||""}`:` (AINDA POR RESPONDER) Opções: ${run.opts.map(o=>o[0]).join("; ")}.${q.k==="vf"||q.k==="mc"?"":" A pergunta tem uma imagem que não consegues ver."}`}`,
-   hint:run.done?"":hintOf(q),sol:run.done?"":`A resposta é: ${sure}.${q.e?" "+q.e:""}`,
+   hint:run.done?"":hintOf(q),sol:run.done?"":run.late?"Escolheste ver os resultados só no fim, por isso a resposta aparece quando submeteres. Posso dar-te outra dica ou explicar uma palavra.":`A resposta é: ${sure}.${q.e?" "+q.e:""}`,
    more:run.done||q.k==="vf"?[]:shuf(run.opts.filter(o=>!o[1]).map(o=>o[0])).slice(0,2),vf:q.k==="vf",
    chips:!right?(q.k==="vf"?[]:[["Outra dica","Dá-me outra dica"]]):q.k==="vf"||q.k==="mc"?[["Porquê?",`Porque é que a resposta é ${right}?`],["Explica melhor",`Explica melhor: ${q.q}`]]:q.k==="horse"?[["Onde fica?",`Onde fica: ${right}?`]]:q.k==="arena"?[["Para que servem?","Para que servem as letras do picadeiro?"]]:q.k==="fig"?[["Como se faz?",`Como se faz: ${right}?`]]:[["O que é?",`O que é: ${right}?`],["Como reconheço?",`Como se reconhece: ${right}?`]]}}
  const st=history.state;
@@ -1432,12 +1446,16 @@ document.addEventListener("click",e=>{
  else if(d.tquiz)begin(smart(byT(d.tquiz),Math.min(12,byT(d.tquiz).length)),THEMES.find(t=>t[0]===d.tquiz)[1],"theme","temas");
  else if(d.game){const k=d.game,pool=gamePool(k);begin(k==="vf"?smart(pool,15):shuf(pool).slice(0,12),{horse:"Regiões do cavalo",arena:"Letras do picadeiro",fig:"Figuras de picadeiro",vf:"Verdadeiro ou falso",img:"Reconhecer pela imagem"}[k],"game","jogos")}
  else if(d.exgo){const n=S.ex,c=d.exgo==="c";begin(examFor(n,c),c||n===1?`Exame de Sela ${n}`:`Só matéria da Sela ${n}`,c&&n===4?"exam":"ex:"+n+d.exgo,"exame")}
- else if(d.sel||d.ex||d.via){const k=d.sel?"sel":d.ex?"ex":"via",y=scrollY;S[k==="via"?"pe":k]=+d[k];save();V_[view()]();scrollTo(0,y);const f=$(`[data-${k}="${d[k]}"]`);if(f)f.focus({preventScroll:true})}
+ else if(d.sel||d.ex||d.via||d.late){const k=d.sel?"sel":d.ex?"ex":d.via?"via":"late",y=scrollY;S[k==="via"?"pe":k]=+d[k];save();V_[view()]();scrollTo(0,y);const f=$(`[data-${k}="${d[k]}"]`);if(f)f.focus({preventScroll:true})}
  else if(d.lall){const y=scrollY;theme(d.lall,true);scrollTo(0,y)}
  else if("model" in d)begin(shuf(Q.filter(q=>q.s==="T"&&okT(q))),"Teste modelo","model","exame");
  else if(d.ans!==undefined)answer(+d.ans);
+ else if("prev" in d){run.i--;show()}
+ else if(d.toq){run.end=false;run.i=+d.toq;show()}
+ else if("submit" in d)submit();
+ else if("next" in d&&run.late){run.i+1<run.list.length?(run.i++,show()):submitView()}
  else if("next" in d){run.i++;run.i<run.list.length?show():finish()}
- else if("retry" in d){start(shuf(run.wrong),"Repetição",run.mode,run.back);run.again=true}
+ else if("retry" in d){start(shuf(run.wrong),"Repetição",run.mode,run.back,true)}
  else if(d.test){const t=TESTS.find(x=>x.id===d.test);begin(testList(t),t.n,"test:"+t.id,"exame")}
  else if("quit" in d)closeSub();
  else if(d.p3){p3i=Math.max(0,Math.min(P3.length-1,p3i+ +d.p3));V_.reprise()}
