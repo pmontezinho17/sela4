@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sela 4 no bolso</title>
 <meta name="claude:search" content="App de estudo para o exame teórico de Sela 4 de equitação, pensada para telemóvel. Tem sessões rápidas de perguntas, resumos por tema, jogos com as regiões do cavalo, as letras e as figuras do picadeiro, um exame simulado e a reprise Preliminar 3 passo a passo. Visual de rosetas de concurso em azul, vermelho e amarelo. Quiz, flashcards, teste de equitação.">
+<meta name="theme-color" content="#1b2552">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sela 4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +21,8 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;padding-bottom:84px}
 h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}.opt:disabled{opacity:1}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{max-width:560px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
@@ -32,6 +40,8 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .top h1{font-size:30px}.top p{margin:6px 0 0;color:#cfd5f5;font-size:15px}
 .ros{flex:none;width:92px;height:112px}
 .inrun .top{display:none}
+@media (max-width:360px){.top h1{font-size:24px}.ros{width:70px;height:86px}.top{padding:16px 14px 18px}}
+@media (prefers-color-scheme:dark){.back{color:var(--gold)!important}}
 </style>
 <header class="top"><div class="in">
   <svg class="ros" viewBox="0 0 92 112" aria-hidden="true">
@@ -77,10 +87,34 @@ nav button[aria-current=page]{color:var(--red);background:var(--soft)}
 .tag.t{background:var(--gold);color:#1b2552}
 .prog{display:flex;gap:4px;margin:14px 0 4px}.prog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.prog i.g{background:var(--green)}.prog i.r{background:var(--red)}.prog i.c{background:var(--navy)}
 @media (prefers-color-scheme:dark){.prog i.c{background:#fff}}
+.les h3{font-size:21px;margin-bottom:8px}.les p{margin:8px 0 0}.les b{font-weight:700}
+.figbox{margin:6px -6px 4px;background:var(--bg);border-radius:14px;padding:8px}
+.tip{background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:12px;padding:10px 12px}
+.coats,.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.gal{grid-template-columns:repeat(3,1fr)}
+.coats figure,.gal figure{margin:0;text-align:center;font-size:13px;line-height:1.3;color:var(--mute)}
+.coats svg{width:100%;height:auto;display:block}.coats b,.gal b{display:block;color:var(--ink);font-size:14px}
+.gal svg.dia{margin:0}.gal b{font-size:12px;font-weight:700}
+.steps6{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps6 li{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.steps6 .n{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--red);grid-row:1/3}.steps6 svg{width:56px;height:40px}
+.steps6 li>span:last-child{grid-column:1/3;font-size:13px;line-height:1.25;color:var(--mute)}.steps6 b{display:block;color:var(--ink);font-size:14px}
+svg.dia text{font-family:Figtree,system-ui,sans-serif}
 .note h3{font-size:19px;margin-bottom:6px}.note p{margin:0}.note{border-left:5px solid var(--gold)}
 .warn{border-left:5px solid var(--red)}
 svg.dia{display:block;width:100%;height:auto;margin:6px 0 10px}
 [data-next]{scroll-margin-bottom:104px}
+.find{display:flex;gap:8px}.find input{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.find input:focus{outline:3px solid var(--gold);outline-offset:1px}.find button{flex:none;background:var(--navy);color:#fff;font-weight:700;border-radius:14px;padding:0 18px}
+@media (prefers-color-scheme:dark){.find button{background:var(--gold);color:#1b2552}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{background:var(--soft);border-radius:99px;padding:7px 13px;font-size:15px;font-weight:500}
+.msgs{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+@media (prefers-color-scheme:dark){.msg.u{background:var(--soft)}}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.chatbar{position:sticky;bottom:86px;background:var(--bg);padding:8px 0}
+.hit b{display:block;margin-bottom:2px}.hit{border-left:5px solid var(--navy)}
 .back{font-weight:700;color:var(--red);padding:14px 0 0;display:inline-block}
 .big{font:800 54px/1 "Bricolage Grotesque",sans-serif}
 .steps button{display:flex;gap:12px;width:100%;text-align:left;padding:11px 8px;border-radius:12px;align-items:flex-start}
@@ -90,6 +124,7 @@ svg.dia{display:block;width:100%;height:auto;margin:6px 0 10px}
 .gait.p{background:#3b6fd6}.gait.t{background:var(--green)}.gait.g{background:var(--red)}
 </style>
 
+<script src="chat-config.js"></script>
 <script>
 "use strict";
 /* ---------- Conteúdo ---------- */
@@ -350,21 +385,104 @@ M("dis","Na reprise Preliminar 3, o que é obrigatório?",["Bridão","Esporas","
 M("dis","Em dressage, usar a voz durante a prova:",["É penalizado","É obrigatório","É indiferente","Dá pontos extra"],"Desconta 0,5% de cada vez.","FEP");
 M("dis","Quantas Selas tem o programa de formação?",["Nove","Quatro","Sete","Doze"],"O Volume I vai da Sela 1 à 4.","S4");
 
-/* Resumos por tema */
-const NOTES={
-hip:[["Duas metades","Ante-mão vai à frente do cavaleiro (espáduas). Post-mão vem atrás (ancas)."],["Perna da frente, de cima para baixo","Espádua, braço, codilho, antebraço, joelho, canela, boleto, quartela, casco."],["Linha de cima","Topete, crineira, garrote, dorso, rim, garupa, cauda."],["Tu e o cavalo","O joelho dele é o teu pulso. O curvilhão dele é o teu tornozelo."],["Altura","Mede-se do chão ao garrote."]],
-pel:[["Três grupos","Simples (uma cor), compostas (mais de uma cor) e malhadas."],["Simples unicolores","Branco, preto, lazão, isabel, champanhe."],["Simples com crinas diferentes","Castanho e baio têm crinas e cabos pretos."],["Compostas","Ruço é evolutivo: vai ficando branco, mas a pele é sempre escura."],["Truque do branco","Pele rosa e olhos escuros é branco. Pele rosa e olhos azuis é isabel. Pele escura é ruço."],["Variedades","Preto: azeviche, pezenho. Lazão: claro, comum, torrado. Castanho: claro, comum, pezenho. Baio: claro, comum, escuro, lobeiro."]],
-seg:[["Entrar","Para, pede autorização, só depois entra."],["Quem tem a pista","Circula-se pela direita. A pista da parede é de quem vai para a mão esquerda. Quem vai a passo sai da pista."],["Prioridades","Círculo cede à pista. Ultrapassa-se por dentro."],["Escola parada","Lado a lado, na linha do meio. Nunca em fila."],["Equipamento","Toque sempre, botas ou polainas, calçado com tacão."],["Exterior","Descidas e subidas fortes a passo. Nunca galopar sem visibilidade nem em piso falso. Regresso a passo."]],
-man:[["Ordem da limpeza","Cascos, almofaça, cardoa, brussa, crinas e cauda, esponja, mandil."],["Almofaça","Só nas partes carnudas. Nunca na cabeça nem abaixo de joelhos e curvilhões."],["Prender","Argola a 1,30 m, corda com 80 cm, nó que se desfaz com um esticão."],["Cabeçada","Cisgola com uma mão de folga. Focinheira dois dedos abaixo do osso da face, um dedo de folga."],["Sela","Pousa-se à frente e desliza para trás. Cilha a uma mão-travessa dos codilhos. Três apertos."],["Proteções","Cloches nos anteriores. Caneleiras com fivelas por fora e pontas para trás. Protetores de boleto nos posteriores."],["Depois do trabalho","Focinheira e cilha desapertadas logo. Inspeção aos membros. Água aos golos."]],
-cas:[["Por fora","Taipa ou muralha, com pinça, ombros, quartos e talões. No topo, o períoplo."],["Por baixo","Linha branca, palma e ranilha com as suas lacunas."],["Ferradura","Dois ramos, cravos nas craveiras, arpões à frente. Mão: um arpão. Pé: dois."],["Quando ferrar","De 4 a 6 semanas, nunca mais de dois meses."],["Verificar","Fixação (bater e ouvir), desgaste (pinça) e crescimento do casco."]],
-ali:[["Refeições","Três no mínimo, a horas fixas, todos ao mesmo tempo. A maior é à noite."],["Água","20 a 40 litros por dia. Antes do grão, nunca depois."],["Concentrados","Aveia, cevada, milho e granulados."],["Forragens","Palha e feno, meia a uma hora antes da ração."],["Verificação diária","Comeu tudo? Água limpa? Fezes e urina normais? Calmo? Apoia os quatro membros? Deitado fora de horas?"]],
-com:[["Animal de fuga","Medroso, de grupo, com hierarquia. Não o surpreendas."],["Orelhas","Móveis: confiante. Para diante: curioso. Para trás: zangado. Deitadas: furioso."],["Cauda","A chicotear: irritado. Metida na caixa: medo ou coice a caminho."],["No trabalho","Recompensa a ceder a ajuda. Calma e paciência, nunca luta."],["Empinar","Solta as rédeas e agarra o pescoço."],["Cavalo feliz","Atento, disponível, com gosto no que faz."]],
-aju:[["Três grupos","Naturais: peso, pernas, mãos, voz. Artificiais: esporas, stique. Complementares: guia, chicote, rédeas especiais."],["Três verbos","Atuar, resistir, ceder."],["Quem faz o quê","Pernas põem para diante. Mãos contêm, viram e recompensam. O peso prepara e confirma."],["Rédea de abertura","Efeito direto: o cavalo encurva para onde volta."],["Rédea de apoio","Efeito contrário: a mão apoia no pescoço, o cavalo encurva para o outro lado."],["Sela 4","As pernas precedem as mãos. Perna de impulsão na cilha, perna de posição recuada."]],
-and:[["Passo","Marchado, simétrico, 4 tempos. Cerca de 7 km/h."],["Trote","Saltado, simétrico, 2 tempos separados por uma suspensão. Cerca de 14 km/h."],["Galope","Saltado, assimétrico, 3 tempos seguidos de uma suspensão. Cerca de 21 km/h."],["Palavras","Marchado: há sempre um pé no chão. Saltado: há suspensão. Simétrico: os dois lados fazem o mesmo."],["Diagonais","Diagonal direita: anterior direito e posterior esquerdo. Muda-se ficando sentado dois tempos."],["Mãos do galope","Direto: para a mão da volta. Invertido ou ao revés: para a mão contrária."]],
-fig:[["Letras do 20x40","À volta: A, K, E, H, C, M, B, F. No centro: X."],["Distâncias","Dos cantos a K, H, M, F são 6 m. Daí a E ou B são 14 m."],["Linhas","Linha do meio: de A a C. Linha do quarto: entre a do meio e a pista."],["Mudar de mão","Na diagonal, sai-se da pista 6 m depois do canto e toma-se 6 m antes do outro."],["Meias voltas","Direta: semicírculo e depois oblíqua. Invertida: oblíqua e depois semicírculo."]],
-obs:[["Famílias","Móveis (caem) e fixos (não caem)."],["Perfil","Verticais, largos (marcados como a tríplice, não marcados como o oxer e a ria) e rasos (vala, fosso)."],["Bandeirolas","Branca à esquerda, vermelha à direita."],["Fases do salto","Aproximação, batida, suspensão, receção."],["Percurso","Reconhecer a pé. Abordar perpendicular e ao meio. Olhar para o salto seguinte."],["Desobediências","Recusa: para em frente. Furta: passa ao lado."]],
-dis:[["Olímpicas","Ensino, Obstáculos, Concurso Completo."],["Federadas não olímpicas","Atrelagem, raides, volteio, horseball, TREC, equitação de trabalho, equitação adaptada."],["Não federadas","Corridas, pólo, circo, rodeos, toureio."],["Dressage","Duas mãos nas rédeas. Sair da pista elimina. Em Preliminar, o 3.º erro elimina."],["CCE","Ensino, fundo (corta-mato) e obstáculos."],["História","Xenofonte escreveu os primeiros tratados. Caprilli criou a posição à frente."]]
+/* Aulas por tema: {h: título, p: explicação (HTML simples), f: desenho, tip: truque para decorar} */
+const LESSON={
+hip:[
+ {h:"O mapa do cavalo",f:"horseMap",p:"Cada parte do cavalo tem um nome, e no teste pedem-te para legendar um desenho como este. Não tentes decorar tudo de uma vez. Aprende primeiro a linha de cima, depois a perna da frente."},
+ {h:"A linha de cima",p:"Da cabeça para a cauda: <b>topete</b> (a franja entre as orelhas), <b>crineira</b> (onde nascem as crinas), <b>garrote</b> (o ponto alto mesmo à frente da sela), <b>dorso</b> (onde assenta a sela) e <b>garupa</b> (a parte alta de trás).",tip:"A altura de um cavalo mede-se do chão ao garrote, não ao dorso."},
+ {h:"A perna da frente",p:"De cima para baixo: <b>espádua</b>, braço, <b>codilho</b> (é o cotovelo), antebraço, <b>joelho</b>, <b>canela</b>, <b>boleto</b>, <b>quartela</b> e <b>casco</b>.",tip:"Do joelho para baixo: João Come Bolo Quente em Casa. Joelho, Canela, Boleto, Quartela, Casco."},
+ {h:"A perna de trás",p:"Começa na <b>coxa</b>. A articulação grande a meio da perna de trás chama-se <b>curvilhão</b>. Daí para baixo é igual à perna da frente: canela, boleto, quartela e casco."},
+ {h:"Ante-mão e post-mão",f:"halves",p:"Imagina-te montada. Tudo o que vai à tua frente é o <b>ante-mão</b> (também se diz espáduas). Tudo o que vem atrás de ti é o <b>post-mão</b> (também se diz ancas). O motor do cavalo está atrás: é o post-mão que empurra."},
+ {h:"Tu e o cavalo",p:"O joelho do cavalo corresponde ao teu <b>pulso</b>. O curvilhão corresponde ao teu <b>tornozelo</b>. Ou seja, o cavalo anda em bicos de pés, e o casco é como a unha de um dedo. É por isso que os cascos precisam de tanto cuidado."}
+],
+pel:[
+ {h:"Três famílias de pelagens",p:"Pelagem é a cor do pêlo do cavalo. Há três famílias. <b>Simples</b>: o corpo tem pêlos de uma só cor. <b>Compostas</b>: pêlos de duas cores misturados. <b>Malhadas</b>: manchas grandes de outra cor."},
+ {h:"As sete que tens de reconhecer",f:"coats",p:"Para identificar uma pelagem, olha sempre para três sítios: a cor do <b>corpo</b>, a cor das <b>crinas</b> (e cauda) e a cor dos <b>cabos</b>, que são a parte de baixo das pernas."},
+ {h:"Castanho, baio ou lazão?",p:"<b>Castanho</b>: corpo castanho, crinas e cabos pretos. <b>Baio</b>: corpo amarelado, crinas e cabos pretos. <b>Lazão</b>: corpo avermelhado, e as crinas nunca são pretas.",tip:"Crinas pretas? Só pode ser castanho ou baio. Depois é ver se o corpo é castanho ou amarelo."},
+ {h:"Branco, isabel ou ruço?",p:"Os três podem parecer brancos ao longe. O segredo está na pele e nos olhos. <b>Branco</b>: pele rosada e olhos escuros (é muito raro). <b>Isabel</b>: pêlo creme, pele rosada e olhos claros, quase sempre azuis. <b>Ruço</b>: pele escura.",tip:"Não existem cavalos albinos. Chamar albino a um cavalo branco é um erro."},
+ {h:"O ruço muda com a idade",p:"O ruço é uma pelagem <b>evolutiva</b>, o que quer dizer que muda ao longo da vida. O poldro nasce escuro e vai ganhando pêlos brancos até parecer todo branco, mas a pele continua escura. É a pelagem mais comum no cavalo Lusitano."},
+ {h:"As variedades",p:"Cada pelagem tem variedades, do mais claro ao mais escuro. <b>Preto</b>: azeviche (brilhante) e pezenho (baço). <b>Lazão</b>: claro, comum e torrado. <b>Castanho</b>: claro, comum e pezenho. <b>Baio</b>: claro, comum, escuro e lobeiro."}
+],
+seg:[
+ {h:"Antes de entrar no picadeiro",p:"Para à porta, pede licença e só entra quando te responderem. Não é só boa educação: quem está lá dentro a trabalhar pode não te ver e atropelar-te."},
+ {h:"De quem é a pista?",f:"arenaRules",p:"A pista é o caminho junto à parede. Em Portugal circula-se pela direita, como na estrada. Quem vai para a <b>mão esquerda</b> fica na pista da parede. Quem vai para a <b>mão direita</b> desvia-se para dentro quando se cruzam."},
+ {h:"Quem dá prioridade",p:"Quem anda a <b>passo</b> sai da pista e deixa-a para quem trota ou galopa. Quem trabalha em <b>círculo</b> dá prioridade a quem vem na pista. As ultrapassagens fazem-se sempre <b>por dentro</b>, nunca entre o outro cavalo e a parede."},
+ {h:"Parar a escola",p:"Escola é o grupo de cavaleiros da aula. Quando param, ficam <b>lado a lado</b>, na <b>linha do meio</b> do picadeiro. Nunca em fila (há coices) e nunca na pista (corta a passagem aos outros)."},
+ {h:"O que vestir",p:"<b>Toque</b> (capacete) sempre, sem exceção. Botas ou polainas para proteger as pernas. Calçado <b>com tacão</b>: sem tacão, o pé pode escorregar para dentro do estribo e ficar preso."},
+ {h:"No exterior",p:"Subidas e descidas fortes fazem-se a passo. Nunca se galopa sem visibilidade (noite, nevoeiro) nem em piso escorregadio, porque é impossível parar de repente. No regresso mete-se a passo, para o cavalo chegar seco e calmo."}
+],
+man:[
+ {h:"A limpeza, por ordem",f:"groom",p:"A limpeza faz-se todos os dias, mesmo que o cavalo não trabalhe. Começa-se sempre pelos cascos, que são o mais importante. Depois vai-se do utensílio mais rijo para o mais macio."},
+ {h:"Onde a almofaça não entra",f:"noAlmo",p:"A almofaça é rija. Usa-se em círculos, só nas zonas com músculo. Na <b>cabeça</b> e <b>abaixo dos joelhos e curvilhões</b> a pele está encostada ao osso, e a almofaça magoa."},
+ {h:"Prender o cavalo",f:"tie",p:"A argola fica alta, a cerca de <b>1,30 m</b>. A corda tem cerca de <b>80 cm</b>, o comprimento do teu braço. Se a corda ficar baixa ou comprida, o cavalo enrola as pernas nela e entra em pânico. O nó tem de se desfazer com um só puxão."},
+ {h:"Ajustar a cabeçada",p:"<b>Cisgola</b> (a correia que passa debaixo da garganta): deve caber uma mão. <b>Focinheira</b> (a correia à volta do focinho): dois dedos abaixo do osso da face, e deve caber um dedo. O <b>bridão</b> encosta aos cantos da boca sem os repuxar.",tip:"Para tirar a cabeçada desapertam-se as duas: focinheira e cisgola."},
+ {h:"Pôr a sela",p:"Pousa-se a sela um pouco à frente e desliza-se para trás, para os pêlos ficarem deitados. A cilha deve cair a uma mão-travessa (a largura da mão) atrás dos codilhos. Aperta-se em três vezes: ao aparelhar, antes de montar e depois de uns minutos a cavalo."},
+ {h:"Proteções",p:"<b>Cloches</b>: campânulas de borracha nos cascos da frente, para o cavalo não se pisar. <b>Caneleiras</b>: protegem canelas e tendões; as fivelas ficam do lado de <b>fora</b>, com as pontas viradas para <b>trás</b>. <b>Protetores de boleto</b>: só nas pernas de trás."},
+ {h:"Depois de montar",p:"Logo que apeias, desaperta a focinheira e a cilha. Volta a limpar os cascos e passa a mão pelas pernas à procura de calor ou inchaço. Água fria só aos poucos, meia dúzia de golos de cada vez."}
+],
+cas:[
+ {h:"O casco por baixo",f:"hoofUnder",p:"Levanta o pé do cavalo e vês isto. A <b>ranilha</b> é a almofada em forma de triângulo que amortece os choques. A <b>palma</b> é a sola. A <b>linha branca</b> é a junção entre a palma e a parede do casco."},
+ {h:"O casco por fora",p:"A parede do casco chama-se <b>taipa</b> ou muralha. À frente fica a <b>pinça</b> (a ponta do pé), depois os ombros, os quartos e, atrás, os <b>talões</b>. O casco cresce como uma unha: cerca de 1 cm por mês, de cima para baixo."},
+ {h:"A ferradura",f:"shoes",p:"A ferradura protege o casco do desgaste. Prende-se com pregos chamados <b>cravos</b>, que entram nos furos (as craveiras). Os <b>arpões</b> são as linguetas que a impedem de escorregar para trás."},
+ {h:"Quando chamar o ferrador",p:"De <b>4 a 6 semanas</b>, e nunca mais de dois meses. Mesmo que a ferradura não esteja gasta, o casco continuou a crescer por baixo dela e precisa de ser aparado."},
+ {h:"Como ver se a ferração está boa",p:"Três verificações. <b>Fixação</b>: bate com o ferro de cascos; se a ferradura vibra, está solta. <b>Desgaste</b>: vê a pinça, que é onde gasta mais. <b>Crescimento</b>: se o casco está comprido, tipo pantufa, cansa os tendões."}
+],
+ali:[
+ {h:"Porque come tantas vezes",p:"Em liberdade, o cavalo passa cerca de 18 horas por dia a pastar, aos bocadinhos. O estômago dele é pequeno e não aguenta refeições grandes. Na cavalariça, temos de imitar isso o melhor possível."},
+ {h:"As refeições do dia",f:"meals",p:"A ração divide-se em <b>três refeições, no mínimo</b>. A da manhã é a mais pequena, porque a seguir vem o trabalho. A da noite é a maior, porque depois há muitas horas de descanso. Sempre a horas certas e para todos ao mesmo tempo, senão há brigas."},
+ {h:"Dois tipos de comida",p:"<b>Concentrados</b> dão energia: grãos (aveia, cevada, milho) e granulados. <b>Forragens</b> dão volume e ocupam o cavalo: palha e feno. O feno é erva cortada e seca. A palha alimenta pouco."},
+ {h:"A água",p:"Um cavalo bebe <b>20 a 40 litros</b> por dia. O ideal é ter sempre água limpa à disposição. Se não tiver, dá-se água <b>antes</b> da ração de grão e nunca depois. Beber pouco pode causar cólicas, que são dores de barriga graves."},
+ {h:"A verificação de todos os dias",p:"Comeu a ração toda? Tem água limpa? As fezes estão normais? Está calmo e a respirar bem? Apoia as quatro pernas? Orelhas quentes, ar triste e pêlo baço são sinal de febre."}
+],
+com:[
+ {h:"Pensa como uma presa",p:"O cavalo é um herbívoro sem garras nem cornos. Durante milhares de anos sobreviveu a <b>fugir</b> dos predadores. Por isso é medroso, assusta-se com surpresas e não gosta de estar sozinho. Fala sempre com ele antes de te aproximares."},
+ {h:"Ler as orelhas",f:"ears",p:"As orelhas dizem-te como o cavalo está. Aprende estas quatro posições, que saem muito nos testes."},
+ {h:"Ler a cauda e o corpo",p:"Cauda a <b>chicotear</b> com força: irritado ou impaciente. Cauda <b>metida entre as nádegas</b>: tem medo ou vai dar um coice. A <b>raspar o chão</b>: impaciente. Mas se raspar o chão na boxe e olhar para a barriga, pode ser cólica."},
+ {h:"Na cavalariça",p:"A hora mais perigosa é a da ração: é quando os cavalos brigam entre si e até com quem os trata. Um cavalo fechado muitas horas sem nada para fazer ganha vícios, como roer madeira ou engolir ar."},
+ {h:"No trabalho",p:"O cavalo tem ótima memória, mas distrai-se depressa. Tem de perceber logo se fez bem ou mal. A melhor recompensa não é um torrão de açúcar: é <b>parares de pedir</b> assim que ele obedece."},
+ {h:"Se ele se empinar",p:"Empinar é levantar as mãos do chão. É a defesa mais perigosa, porque o cavalo pode cair de costas. <b>Solta as rédeas e agarra-te ao pescoço.</b> Puxar as rédeas é o pior que podes fazer."}
+],
+aju:[
+ {h:"O que são as ajudas",p:"As ajudas são a linguagem que usas para falar com o cavalo: os sinais que lhe dás para dizer o que queres. Chamam-se ajudas porque a ideia é ajudar e colaborar, não lutar."},
+ {h:"Três grupos",f:"aidGroups",p:"<b>Naturais</b>: vêm do teu corpo. <b>Artificiais</b>: objetos que reforçam as tuas pernas. <b>Complementares</b>: usam-se sobretudo no trabalho a pé.",tip:"Se o podes pousar numa mesa, não é natural. As esporas pousam-se numa mesa, logo são artificiais."},
+ {h:"Atuar, resistir, ceder",p:"Com cada ajuda podes fazer três coisas. Exemplo numa volta: a mão <b>atua</b> para pedir a volta, <b>resiste</b> para a manter e <b>cede</b> quando a volta acaba. Depois de pedir, cede-se sempre. Não há ajudas contínuas."},
+ {h:"Quem faz o quê",p:"As <b>pernas</b> põem o cavalo para diante. As <b>mãos</b> travam, viram e fazem festas. O <b>peso do corpo</b> avisa e confirma o que as outras pedem. A <b>voz</b> acalma, recompensa ou ralha.",tip:"Pernas autoritárias, mãos condescendentes. Primeiro as pernas, só depois as mãos."},
+ {h:"Duas maneiras de virar",f:"reins",p:"<b>Rédea de abertura</b> (efeito direto): a mão afasta-se do pescoço e o cavalo dobra-se para o lado para onde vira. <b>Rédea de apoio</b> (efeito contrário): a mão encosta a rédea ao pescoço e o cavalo vira, mas dobrado para o outro lado."},
+ {h:"As duas pernas na Sela 4",p:"A <b>perna de impulsão</b> fica junto à cilha e mantém o cavalo a andar. A <b>perna de posição</b> recua um pouco e controla as ancas, para não fugirem para fora. O lema desta fase é: as pernas precedem as mãos."}
+],
+and:[
+ {h:"Três palavras que tens de saber",p:"<b>Marchado</b>: há sempre pelo menos um pé no chão. <b>Saltado</b>: há um momento em que os quatro pés estão no ar (a suspensão). <b>Simétrico</b>: o lado esquerdo e o lado direito fazem exatamente o mesmo."},
+ {h:"O passo",f:"gaitPasso",p:"É o andamento mais lento, cerca de 7 km/h. O cavalo pousa um pé de cada vez, por isso ouvem-se <b>quatro batidas</b>. É marchado, simétrico, a 4 tempos."},
+ {h:"O trote",f:"gaitTrote",p:"Cerca de 14 km/h, o dobro do passo. O cavalo salta de um par de pernas em diagonal para o outro. É saltado, simétrico, a <b>2 tempos</b>, separados por um período de suspensão."},
+ {h:"O galope",f:"gaitGalope",p:"O mais rápido, cerca de 21 km/h. É saltado, <b>assimétrico</b>, a <b>3 tempos</b>, seguidos de um período de suspensão. Assimétrico porque um lado vai sempre mais à frente do que o outro.",tip:"Passo 4, trote 2, galope 3. Só o galope é assimétrico. Só o passo é marchado."},
+ {h:"As diagonais do trote",p:"No trote levantado, sentas-te quando um par de pernas pousa. A diagonal tem o nome da perna da frente: na <b>diagonal direita</b> pousam a perna da frente direita e a de trás esquerda. Para mudar de diagonal, fica sentada dois tempos."},
+ {h:"Galope para que mão?",p:"A galope, o cavalo leva um lado à frente. Numa volta para a direita deve galopar para a mão direita: é o galope <b>direto</b>. Se for para a mão contrária, é o galope <b>invertido</b>. Para confirmares, vê qual das espáduas avança mais."}
+],
+fig:[
+ {h:"As letras do picadeiro",f:"arenaFull",p:"As letras à volta do picadeiro servem para saberes onde começar e acabar cada exercício. Num picadeiro de 20x40 há oito à volta e o X no centro.",tip:"A partir do A, seguindo a parede: A Kika E a Helena Comem Muitos Bolos Frescos. A, K, E, H, C, M, B, F."},
+ {h:"Linhas e distâncias",p:"A <b>linha do meio</b> vai de A a C. E e B ficam a meio dos lados compridos. As letras dos cantos (K, H, M, F) ficam a <b>6 metros</b> de cada canto."},
+ {h:"As figuras",f:"figGallery",p:"Uma figura é um desenho que fazes com o cavalo no picadeiro. No teste mostram-te o desenho e pedem o nome."},
+ {h:"Meia volta direta e invertida",p:"As duas mudam de mão. Na <b>direta</b> fazes primeiro o semicírculo e depois voltas à pista em linha oblíqua. Na <b>invertida</b> é ao contrário: primeiro a oblíqua, depois o semicírculo."},
+ {h:"Serpentina e contra-passagem",p:"A <b>serpentina</b> são arcos de um lado ao outro do picadeiro. O <b>esboço de serpentina</b> é só uma barriguinha: sais da pista e voltas a ela. Na <b>contra-passagem de mão</b> vais em linha oblíqua até ao meio e voltas à mesma pista, sem mudar de mão."}
+],
+obs:[
+ {h:"Dois mundos de obstáculos",p:"<b>Móveis</b> (ou artificiais): os dos concursos de saltos, pintados de cores vivas, que caem se o cavalo lhes toca. <b>Fixos</b> (ou naturais): os do campo, como troncos e sebes, que não caem. Os cavaletes são os pequeninos, com menos de 50 cm."},
+ {h:"O perfil dos obstáculos",f:"profiles",p:"Vistos de lado, os obstáculos arrumam-se em três tipos. <b>Verticais</b>: tudo no mesmo plano. <b>Largos</b>: dois ou mais planos, obrigam a saltar em comprimento. <b>Rasos</b>: no chão, como a vala e o fosso."},
+ {h:"As bandeirolas",f:"flags",p:"As bandeirolas mostram em que sentido se salta: passas com a <b>branca à esquerda</b> e a <b>vermelha à direita</b>."},
+ {h:"As quatro fases do salto",f:"phases",p:"<b>Aproximação</b>: chegas ao obstáculo em ritmo calmo. <b>Batida</b>: o cavalo empurra-se do chão. <b>Suspensão</b>: o voo, em que te inclinas mais à frente. <b>Receção</b>: a aterragem, com os calcanhares bem descidos."},
+ {h:"Fazer um percurso",p:"Antes de saltar, <b>reconhece-se o percurso a pé</b>, para ver os obstáculos e decidir o caminho. Cada obstáculo aborda-se <b>perpendicularmente e ao meio</b>. Olha sempre para o obstáculo seguinte, nunca para trás."},
+ {h:"Quando corre mal",p:"<b>Recusa</b>: o cavalo para em frente ao obstáculo. <b>Furta</b>: passa ao lado. <b>Derrube</b>: cai uma vara (4 pontos). <b>Queda do cavalo</b>: só conta quando a espádua e a garupa tocam no chão. Um <b>duplo</b> são dois saltos seguidos."}
+],
+dis:[
+ {h:"As três disciplinas olímpicas",p:"<b>Ensino</b> (dressage): exercícios de precisão num picadeiro. <b>Obstáculos</b>: saltar um percurso sem derrubar. <b>Concurso Completo</b> (CCE): junta as duas e ainda o corta-mato."},
+ {h:"O Concurso Completo",f:"cce",p:"O CCE tem três provas, com o mesmo cavalo: Ensino, Fundo (o corta-mato, com obstáculos fixos no campo) e Obstáculos. Os pitões, que são os pregos de rosca que evitam escorregar, são opcionais."},
+ {h:"Federadas, mas não olímpicas",p:"Pertencem à Federação, mas não vão aos Jogos Olímpicos: atrelagem, resistência (raides), volteio, horseball, TREC, equitação de trabalho e equitação adaptada."},
+ {h:"Fora da Federação",p:"Corridas de cavalos, pólo, circo, rodeos e toureio a cavalo. Existem há muito tempo, mas não são organizados pela Federação Equestre."},
+ {h:"Regras de dressage para o teste",f:"errors",p:"Monta-se sempre com as <b>duas mãos nas rédeas</b>. Se o cavalo <b>sair da pista</b>, o conjunto é eliminado. Os erros de percurso descontam pontos, e ao terceiro há eliminação."},
+ {h:"Um pouco de história",p:"<b>Xenofonte</b>, um general grego, escreveu os primeiros livros de equitação, há mais de dois mil anos. <b>Caprilli</b>, um capitão italiano, inventou a posição à frente para saltar. Passar no exame de Sela 4 dá-te a licença para entrar em provas oficiais."}
+]
 };
+const NOTES={};for(const k in LESSON)NOTES[k]=LESSON[k].map(x=>[x.h,(x.p+(x.tip?" "+x.tip:"")).replace(/<[^>]+>/g,"")]);
 
 /* Regiões do cavalo: [nome, x, y] */
 const HORSE=[["Topete",306,50],["Chanfro",343,82],["Pescoço",278,92],["Garrote",241,105],["Dorso",200,110],["Garupa",142,120],["Espádua",267,137],["Peito",280,153],["Codilho",258,172],["Antebraço",265,189],["Joelho",265,206],["Canela",264,224],["Boleto",265,241],["Quartela",271,250],["Casco",269,259],["Curvilhão",158,219],["Coxa",146,178]];
@@ -414,7 +532,7 @@ const P3=[
 const A60={A:[50,292],K:[8,268],V:[8,220],E:[8,150],S:[8,80],H:[8,32],C:[50,8],M:[92,32],R:[92,80],B:[92,150],P:[92,220],F:[92,268],X:[50,150]};
 
 /* ---------- Estado ---------- */
-const KEY="sela4-v1";let S={box:{},days:[],best:0};
+const KEY="sela4-v1";let S={box:{},days:[],best:0,log:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.box)S=Object.assign(S,r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
@@ -438,6 +556,65 @@ function horseSvg(i){const h=HORSE[i];return `<svg class="dia" viewBox="80 20 29
 function arenaSvg(i){let s=`<svg class="dia" viewBox="30 4 340 192" role="img" aria-label="Picadeiro com uma letra em falta"><rect x="70" y="40" width="260" height="120" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`;
  ARENA.forEach((a,j)=>{const hit=j===i;s+=hit?`<rect x="${a[1]-15}" y="${a[2]-15}" width="30" height="30" rx="6" fill="var(--gold)"/><text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#1b2552">?</text>`:`<text x="${a[1]}" y="${a[2]+7}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${a[0]}</text>`});return s+"</svg>"}
 function figSvg(i){return `<svg class="dia" viewBox="-70 -6 240 212" style="max-height:300px" role="img" aria-label="Figura desenhada num picadeiro"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs><rect x="0" y="0" width="100" height="200" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M50 0V200" stroke="var(--line)" stroke-dasharray="5 5"/><text x="-14" y="106" font-size="13" fill="var(--mute)" text-anchor="middle">E</text><text x="114" y="106" font-size="13" fill="var(--mute)" text-anchor="middle">B</text><path d="${FIGS[i][1]}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/></svg>`}
+
+/* ---------- Desenhos das aulas ---------- */
+const T=(x,y,t,o)=>`<text x="${x}" y="${y}" font-size="${(o&&o.s)||11}" text-anchor="${(o&&o.a)||"start"}" font-weight="${(o&&o.w)||500}" fill="${(o&&o.f)||"var(--ink)"}">${t}</text>`;
+const LEG_F="M272 205 L270 240 L274 252 L278 262 L260 262 L262 250 L260 240 L258 205Z",LEG_H="M166 220 L160 245 L164 254 L168 264 L150 264 L151 252 L148 244 L150 222Z";
+const BODY_D="M300 48 L305 33 L312 48 C328 54 348 74 355 92 C358 102 348 109 339 105 C326 102 318 98 312 92 C308 110 300 130 290 146 C286 154 280 162 272 168 L272 205 L270 240 L274 252 L278 262 L260 262 L262 250 L260 240 L258 205 L256 172 C230 181 190 181 160 172 L158 195 C160 205 168 212 166 220 L160 245 L164 254 L168 264 L150 264 L151 252 L148 244 L150 222 C140 205 132 185 128 165 C122 145 124 125 135 115 C160 105 200 113 235 108 C255 96 280 66 300 48Z";
+const FIG={
+horseMap(){const L=[["Topete",306,50,296,26,"end"],["Chanfro",343,82,366,70,"start"],["Pescoço",278,92,326,128,"start"],["Garrote",241,105,226,76,"middle"],["Dorso",200,110,178,94,"middle"],["Garupa",142,120,112,102,"middle"],["Espádua",267,137,312,146,"start"],["Peito",280,153,312,162,"start"],["Codilho",258,172,228,202,"end"],["Antebraço",265,189,298,190,"start"],["Joelho",265,206,298,207,"start"],["Canela",264,224,298,224,"start"],["Boleto",265,241,298,241,"start"],["Quartela",271,250,298,256,"start"],["Casco",269,259,298,271,"start"],["Curvilhão",158,219,126,222,"end"],["Coxa",146,178,104,170,"end"]];
+ return `<svg class="dia" viewBox="58 10 372 272" role="img" aria-label="Cavalo de perfil com as regiões legendadas">${HORSE_SVG}${L.map(l=>{const dx=l[5]==="start"?-3:l[5]==="end"?3:0;return `<path d="M${l[1]} ${l[2]} L${l[3]+dx} ${l[4]-4}" stroke="var(--red)" stroke-width="1"/><circle cx="${l[1]}" cy="${l[2]}" r="2.6" fill="var(--red)"/>${T(l[3],l[4],l[0],{a:l[5],w:700,s:12})}`}).join("")}</svg>`},
+halves(){return `<svg class="dia" viewBox="80 0 290 276" role="img" aria-label="Cavalo dividido em ante-mão e post-mão"><rect x="84" y="24" width="131" height="246" fill="var(--gold)" opacity=".22"/><rect x="215" y="24" width="150" height="246" fill="var(--green)" opacity=".2"/>${HORSE_SVG}<path d="M215 24V270" stroke="var(--ink)" stroke-dasharray="6 5" stroke-width="1.5"/><circle cx="215" cy="86" r="7" fill="var(--red)"/><path d="M215 93 L215 112 M215 100 L226 106" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>${T(150,16,"Post-mão (ancas)",{a:"middle",w:700,s:13})}${T(290,16,"Ante-mão (espáduas)",{a:"middle",w:700,s:13})}${T(203,90,"tu",{a:"end",w:700,s:13,f:"var(--red)"})}</svg>`},
+coats(){const C=[["Branco","#ffffff","#ffffff","#ffffff","#222","#f3b6c0","pele rosada, olhos escuros"],["Preto","#26262a","#111","#111","#000",null,"tudo preto"],["Lazão","#b4552a","#cf8048","#b4552a","#222",null,"avermelhado, crinas nunca pretas"],["Castanho","#7b4a2c","#151515","#151515","#111",null,"crinas e cabos pretos"],["Baio","#dcb85e","#151515","#151515","#111",null,"amarelado, crinas e cabos pretos"],["Isabel","#f4e8c6","#f8f1dc","#f4e8c6","#3f9be0","#f3b6c0","creme, olhos azuis"],["Ruço","#cfd2d8","#8d9098","#9a9da5","#111",null,"pêlos brancos e escuros, pele escura"]];
+ return `<div class="coats">${C.map(c=>`<figure><svg viewBox="88 24 280 248" role="img" aria-label="Cavalo de pelagem ${c[0]}"><rect x="88" y="24" width="280" height="248" rx="18" fill="#e7ebf5"/><path d="M134 117 C112 128 108 165 100 205 C112 190 122 160 132 140Z" fill="${c[2]}" stroke="#333"/><path d="${BODY_D}" fill="${c[1]}" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>${c[0]==="Ruço"?[[160,140],[185,130],[205,150],[230,135],[175,160],[250,150],[215,125],[150,160]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#aeb2ba" opacity=".7"/>`).join(""):""}<path d="${LEG_F}" fill="${c[3]}" stroke="#333" stroke-width="2" stroke-linejoin="round"/><path d="${LEG_H}" fill="${c[3]}" stroke="#333" stroke-width="2" stroke-linejoin="round"/><path d="M298 50 C280 66 258 92 240 104" fill="none" stroke="${c[2]}" stroke-width="8" stroke-linecap="round"/>${c[2]==="#ffffff"||c[2]==="#f8f1dc"?'<path d="M298 50 C280 66 258 92 240 104" fill="none" stroke="#999" stroke-width="1" transform="translate(-3,-4)"/>':""}${c[5]?`<ellipse cx="347" cy="99" rx="8" ry="6" fill="${c[5]}"/>`:""}<circle cx="328" cy="70" r="3.6" fill="${c[4]}"/></svg><figcaption><b>${c[0]}</b>${c[6]}</figcaption></figure>`).join("")}</div>`},
+arenaRules(){return `<svg class="dia" viewBox="0 0 340 210" role="img" aria-label="Picadeiro visto de cima com as regras de circulação"><defs><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+ <rect x="20" y="30" width="300" height="150" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><rect x="30" y="40" width="280" height="130" fill="none" stroke="var(--mute)" stroke-dasharray="4 5"/><rect x="46" y="56" width="248" height="98" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>
+ <path d="M210 40 H120" stroke="var(--green)" stroke-width="4" marker-end="url(#ag)"/><path d="M120 56 H210" stroke="var(--red)" stroke-width="4" marker-end="url(#ab)"/>
+ ${T(170,22,"Mão esquerda: fica na pista da parede",{a:"middle",w:700,f:"var(--green)"})}${T(170,88,"Mão direita: passa por dentro",{a:"middle",w:700,f:"var(--red)"})}
+ <path d="M30 105 H310" stroke="var(--line)" stroke-dasharray="6 5"/>${[130,150,170,190,210].map(x=>`<ellipse cx="${x}" cy="108" rx="6" ry="15" fill="var(--gold)" stroke="var(--ink)"/>`).join("")}${T(170,146,"Escola parada: lado a lado, na linha do meio",{a:"middle",w:700})}
+ ${T(170,200,"As linhas tracejadas são a pista da parede e a pista interior",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+groom(){const I=[["Ferro de cascos","limpa os cascos",'<path d="M10 30 L34 12 M34 12 q10 -6 12 4" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>'],["Almofaça","solta a sujidade",'<ellipse cx="28" cy="21" rx="22" ry="13" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M12 17 l4 4 4-4 4 4 4-4 4 4 4-4 4 4 M12 24 l4 4 4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>'],["Cardoa","escova rija",'<rect x="6" y="8" width="44" height="10" rx="4" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/><path d="M10 18v14M16 18v14M22 18v14M28 18v14M34 18v14M40 18v14M46 18v14" stroke="var(--ink)" stroke-width="2.4"/>'],["Brussa","escova macia, dá brilho",'<rect x="6" y="12" width="44" height="10" rx="5" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/><path d="M14 12 q14 -12 28 0" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M9 22v7M13 22v7M17 22v7M21 22v7M25 22v7M29 22v7M33 22v7M37 22v7M41 22v7M45 22v7" stroke="var(--mute)" stroke-width="1.6"/>'],["Crinas e cauda","desembaraçar",'<rect x="6" y="8" width="44" height="8" rx="2" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M10 16v16M15 16v16M20 16v16M25 16v16M30 16v16M35 16v16M40 16v16M45 16v16" stroke="var(--ink)" stroke-width="1.6"/>'],["Esponja e mandil","olhos, narinas, acabamento",'<rect x="8" y="10" width="40" height="22" rx="8" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="18" r="2" fill="var(--ink)"/><circle cx="32" cy="24" r="2" fill="var(--ink)"/><circle cx="38" cy="16" r="1.6" fill="var(--ink)"/>']];
+ return `<ol class="steps6">${I.map((x,i)=>`<li><span class="n">${i+1}</span><svg viewBox="0 0 56 40" aria-hidden="true">${x[2]}</svg><span><b>${x[0]}</b>${x[1]}</span></li>`).join("")}</ol>`},
+noAlmo(){return `<svg class="dia" viewBox="80 14 290 262" role="img" aria-label="Zonas onde a almofaça não deve passar">${HORSE_SVG}<ellipse cx="328" cy="74" rx="34" ry="36" fill="var(--red)" opacity=".28"/><rect x="236" y="205" width="48" height="62" rx="8" fill="var(--red)" opacity=".28"/><rect x="142" y="220" width="50" height="48" rx="8" fill="var(--red)" opacity=".28"/><ellipse cx="205" cy="145" rx="62" ry="26" fill="var(--green)" opacity=".25"/>${T(205,149,"aqui sim",{a:"middle",w:700,f:"var(--green)",s:12})}${T(300,30,"aqui não",{a:"middle",w:700,f:"var(--red)",s:12})}${T(215,250,"aqui não",{a:"middle",w:700,f:"var(--red)",s:12})}</svg>`},
+tie(){return `<svg class="dia" viewBox="0 0 300 196" role="img" aria-label="Altura da argola e comprimento da corda de prisão"><path d="M40 8V176 M20 176H292" stroke="var(--ink)" stroke-width="3"/><g transform="translate(336 39) scale(-.52 .52)">${HORSE_SVG}</g><circle cx="48" cy="104" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M55 106 Q100 128 152 92" fill="none" stroke="var(--red)" stroke-width="3"/>
+ <path d="M24 104V174 M19 104h10 M19 174h10" stroke="var(--mute)" stroke-width="1.5"/><text x="14" y="142" font-size="12" font-weight="700" fill="var(--mute)" text-anchor="middle" transform="rotate(-90 14 142)">1,30 m</text>${T(104,140,"corda: 80 cm",{a:"middle",w:700,f:"var(--red)",s:12})}${T(60,92,"argola",{w:700})}</svg>`},
+hoofUnder(){return `<svg class="dia" viewBox="-92 0 404 210" role="img" aria-label="Casco visto por baixo, com as partes legendadas"><path d="M110 12 C38 12 14 80 26 132 C32 168 58 190 84 190 L136 190 C162 190 188 168 194 132 C206 80 182 12 110 12Z" fill="var(--mute)" stroke="var(--ink)" stroke-width="2.5"/><path d="M110 30 C54 30 36 84 44 128 C49 158 68 176 86 178 L134 178 C152 176 171 158 176 128 C184 84 166 30 110 30Z" fill="var(--card)" stroke="var(--gold)" stroke-width="3"/><path d="M84 190 L110 92 L136 190Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M110 190V128" stroke="var(--ink)" stroke-width="2.5"/>
+ ${[["Pinça",110,14,196,14,"start"],["Taipa",30,100,-8,74,"end"],["Linha branca",180,100,214,74,"start"],["Palma",70,80,-8,116,"end"],["Ranilha",118,150,214,128,"start"],["Lacuna lateral",96,150,-8,158,"end"],["Lacuna mediana",110,172,214,170,"start"],["Talão",84,190,-8,196,"end"]].map(l=>`<path d="M${l[1]} ${l[2]} L${l[3]+(l[5]==="start"?-3:3)} ${l[4]-4}" stroke="var(--red)" stroke-width="1"/><circle cx="${l[1]}" cy="${l[2]}" r="2.6" fill="var(--red)"/>${T(l[3],l[4],l[0],{a:l[5],w:700})}`).join("")}</svg>`},
+shoes(){const sh=(x,w,arp)=>`<path d="M${x-w} 150 C${x-w-8} 60 ${x-w+6} 24 ${x} 24 C${x+w-6} 24 ${x+w+8} 60 ${x+w} 150 L${x+w-16} 150 C${x+w-10} 76 ${x+w-18} 44 ${x} 44 C${x-w+18} 44 ${x-w+10} 76 ${x-w+16} 150Z" fill="var(--mute)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>${[[-.78,80],[-.7,56],[-.86,106],[.78,80],[.7,56],[.86,106]].map(p=>`<rect x="${x+p[0]*w-2.5}" y="${p[1]}" width="5" height="7" fill="var(--card)"/>`).join("")}${arp.map(a=>`<path d="M${x+a-7} 26 L${x+a} 10 L${x+a+7} 26Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`).join("")}`;
+ return `<svg class="dia" viewBox="0 0 320 210" role="img" aria-label="Ferradura da mão e ferradura do pé">${sh(84,56,[0])}${sh(236,46,[-20,20])}${T(84,174,"Da mão (frente)",{a:"middle",w:700,s:13})}${T(84,189,"redonda, um arpão",{a:"middle",f:"var(--mute)"})}${T(236,174,"Do pé (trás)",{a:"middle",w:700,s:13})}${T(236,189,"oblonga, dois arpões",{a:"middle",f:"var(--mute)"})}${T(160,204,"Os quadradinhos claros são as craveiras, onde entram os cravos",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+meals(){return `<svg class="dia" viewBox="0 0 320 180" role="img" aria-label="Três refeições por dia, a maior à noite"><path d="M20 140H300" stroke="var(--ink)" stroke-width="2"/>${[[70,46,"Manhã","a menor"],[160,70,"Meio do dia",""],[250,100,"Noite","a maior"]].map(b=>`<rect x="${b[0]-30}" y="${140-b[1]}" width="60" height="${b[1]}" rx="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>${T(b[0],158,b[2],{a:"middle",w:700,s:12})}${T(b[0],172,b[3],{a:"middle",f:"var(--mute)"})}`).join("")}${T(160,18,"Feno ou palha: meia a uma hora antes de cada ração",{a:"middle",w:700,f:"var(--green)"})}${[70,160,250].map(x=>`<path d="M${x} 24 V${x===70?86:x===160?62:32}" stroke="var(--green)" stroke-width="2" stroke-dasharray="3 4"/>`).join("")}</svg>`},
+ears(){const head=(x,angles,label,sub)=>`<g transform="translate(${x} 0)"><path d="M12 46 C12 34 24 28 36 30 C48 33 62 50 72 68 C76 76 72 84 64 84 C56 84 50 78 42 74 C36 86 30 96 24 102 L6 102 C10 86 10 64 12 46Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="48" r="2.6" fill="var(--ink)"/>${angles.map((a,i)=>`<path d="M-5 0 L0 -22 L6 0Z" transform="translate(${20+i*9} ${33-i*2}) rotate(${a})" fill="var(--gold)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`).join("")}${T(40,120,label,{a:"middle",w:700,s:11})}${T(40,134,sub,{a:"middle",f:"var(--mute)",s:10})}</g>`;
+ return `<svg class="dia" viewBox="0 0 320 140" role="img" aria-label="Quatro posições das orelhas e o que significam">${head(0,[-30,34],"Móveis","atento, confiante")}${head(80,[30,36],"Para diante","curioso")}${head(160,[-40,-36],"Um pouco atrás","zangado")}${head(240,[-80,-76],"Deitadas","furioso")}</svg>`},
+aidGroups(){const box=(x,t,c,items)=>`<rect x="${x}" y="8" width="98" height="118" rx="12" fill="var(--card)" stroke="${c}" stroke-width="2.5"/>${T(x+49,28,t,{a:"middle",w:700,s:t.length>12?10:12,f:c})}${items.map((it,i)=>T(x+49,50+i*17,it,{a:"middle",s:11})).join("")}`;
+ return `<svg class="dia" viewBox="0 0 320 134" role="img" aria-label="Os três grupos de ajudas">${box(4,"Naturais","var(--green)",["peso do corpo","pernas","mãos","voz"])}${box(111,"Artificiais","var(--red)",["esporas ou","esporins","stique ou","chibata"])}${box(218,"Complementares","var(--mute)",["guia","chicote","rédeas","especiais"])}</svg>`},
+reins(){const horse=(x,bend,label,sub,hand)=>`<g transform="translate(${x} 0)"><ellipse cx="70" cy="128" rx="22" ry="42" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><path d="M70 88 Q${70+bend*4} 62 ${70+bend*20} 40" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/><path d="M70 88 Q${70+bend*4} 62 ${70+bend*20} 40" fill="none" stroke="var(--card)" stroke-width="7" stroke-linecap="round"/><ellipse cx="${70+bend*22}" cy="32" rx="8" ry="12" transform="rotate(${bend*30} ${70+bend*22} 32)" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="70" cy="122" r="9" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/>${hand}<path d="M108 120 Q134 96 122 62" fill="none" stroke="var(--green)" stroke-width="3" marker-end="url(#ag2)"/>${T(76,188,label,{a:"middle",w:700,s:12})}${T(76,202,sub,{a:"middle",f:"var(--mute)",s:10})}</g>`;
+ return `<svg class="dia" viewBox="0 0 320 208" role="img" aria-label="Rédea de abertura e rédea de apoio, vistas de cima"><defs><marker id="ag2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+ ${horse(4,1,"Rédea de abertura","dobra para onde vira",'<path d="M80 104 L104 100" stroke="var(--red)" stroke-width="3" marker-end="url(#ar2)"/><circle cx="80" cy="104" r="4" fill="var(--red)"/>')}${horse(164,-1,"Rédea de apoio","dobra para o outro lado",'<path d="M50 96 L66 80" stroke="var(--red)" stroke-width="3" marker-end="url(#ar2)"/><circle cx="50" cy="96" r="4" fill="var(--red)"/>')}
+ ${T(160,14,"Nos dois desenhos o cavalo vira para a direita (seta verde)",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+gait(title,beats){const P={AE:[14,12],AD:[36,12],PE:[14,40],PD:[36,40]};
+ return `<svg class="dia" viewBox="0 0 320 112" role="img" aria-label="${title}">${beats.map((b,i)=>{const x=6+i*79;return `<g transform="translate(${x} 0)"><rect x="0" y="16" width="70" height="66" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>${Object.keys(P).map(k=>`<ellipse cx="${10+P[k][0]}" cy="${24+P[k][1]}" rx="8" ry="9" fill="${b[1].includes(k)?"var(--red)":"none"}" stroke="${b[1].includes(k)?"var(--red)":"var(--mute)"}" stroke-width="2" ${b[1].includes(k)?"":'stroke-dasharray="3 3"'}/>`).join("")}${T(35,11,b[0],{a:"middle",w:700,s:11})}${T(35,98,b[2]||"",{a:"middle",f:"var(--mute)",s:10})}</g>`}).join("")}${T(160,110,"Visto de cima. A vermelho: os pés que batem no chão.",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+gaitPasso(){return FIG.gait("Os quatro tempos do passo",[["1.º tempo",["PE"],"trás esq."],["2.º tempo",["AE"],"frente esq."],["3.º tempo",["PD"],"trás dir."],["4.º tempo",["AD"],"frente dir."]])},
+gaitTrote(){return FIG.gait("Os dois tempos do trote",[["1.º tempo",["AE","PD"],"diagonal esq."],["Suspensão",[],"tudo no ar"],["2.º tempo",["AD","PE"],"diagonal dir."],["Suspensão",[],"tudo no ar"]])},
+gaitGalope(){return FIG.gait("Os três tempos do galope para a mão direita",[["1.º tempo",["PE"],"trás esq."],["2.º tempo",["PD","AE"],"uma diagonal"],["3.º tempo",["AD"],"frente dir."],["Suspensão",[],"tudo no ar"]])},
+arenaFull(){return arenaSvg(-1)},
+figGallery(){return `<div class="gal">${FIGS.map((f,i)=>`<figure>${figSvg(i)}<figcaption><b>${f[0]}</b></figcaption></figure>`).join("")}</div>`},
+profiles(){const pole=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--red)" stroke="var(--ink)" stroke-width="1.5"/>`,post=(x,h)=>`<path d="M${x} 110V${110-h}" stroke="var(--ink)" stroke-width="3"/>`;
+ return `<svg class="dia" viewBox="0 0 320 150" role="img" aria-label="Perfis de obstáculos vistos de lado"><path d="M4 110H316" stroke="var(--ink)" stroke-width="2"/>
+ ${post(36,62)}${pole(36,54)}${pole(36,72)}${pole(36,90)}${T(36,128,"Vertical",{a:"middle",w:700})}${T(36,142,"um plano",{a:"middle",f:"var(--mute)",s:10})}
+ ${post(100,56)}${post(128,56)}${pole(100,60)}${pole(100,80)}${pole(128,60)}${T(114,128,"Oxer ou ria",{a:"middle",w:700})}${T(114,142,"largo",{a:"middle",f:"var(--mute)",s:10})}
+ ${post(184,34)}${post(206,50)}${post(228,66)}${pole(184,80)}${pole(206,64)}${pole(228,48)}${T(206,128,"Tríplice",{a:"middle",w:700})}${T(206,142,"largo, a subir",{a:"middle",f:"var(--mute)",s:10})}
+ <path d="M262 110 q8 8 20 8 q12 0 20 -8Z" fill="#3b82d6" stroke="var(--ink)" stroke-width="1.5"/>${T(282,128,"Vala",{a:"middle",w:700})}${T(282,142,"raso",{a:"middle",f:"var(--mute)",s:10})}
+ ${T(160,14,"Vistos de lado. O cavalo salta da esquerda para a direita.",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+flags(){return `<svg class="dia" viewBox="0 0 300 150" role="img" aria-label="Obstáculo visto de frente com bandeirola branca à esquerda e vermelha à direita"><path d="M10 128H290" stroke="var(--ink)" stroke-width="2"/><rect x="70" y="44" width="10" height="84" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><rect x="220" y="44" width="10" height="84" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>${[70,90,110].map(y=>`<rect x="80" y="${y}" width="140" height="8" rx="4" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/>`).join("")}<path d="M75 44V18" stroke="var(--ink)" stroke-width="2"/><path d="M75 18 L52 25 L75 32Z" fill="#fff" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M225 44V18" stroke="var(--ink)" stroke-width="2"/><path d="M225 18 L248 25 L225 32Z" fill="var(--red)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>${T(48,14,"branca",{a:"middle",w:700})}${T(252,14,"vermelha",{a:"middle",w:700,f:"var(--red)"})}${T(150,146,"O obstáculo visto por ti, a chegar",{a:"middle",f:"var(--mute)",s:10})}</svg>`},
+phases(){const seg=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
+ return `<svg class="dia" viewBox="0 0 320 150" role="img" aria-label="As quatro fases do salto"><path d="M6 118H314" stroke="var(--ink)" stroke-width="2"/><path d="M160 118V78" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="76" r="5" fill="var(--gold)" stroke="var(--ink)"/><circle cx="160" cy="94" r="5" fill="var(--gold)" stroke="var(--ink)"/>
+ ${seg("M14 110 H88","var(--mute)")}${seg("M88 110 Q110 100 124 74","var(--red)")}${seg("M124 74 Q160 22 196 74","var(--green)")}${seg("M196 74 Q210 100 232 110 H306","#3b82d6")}
+ ${T(50,134,"1 Aproximação",{a:"middle",w:700,s:10})}${T(100,60,"2 Batida",{a:"middle",w:700,s:10,f:"var(--red)"})}${T(160,30,"3 Suspensão",{a:"middle",w:700,s:10,f:"var(--green)"})}${T(256,134,"4 Receção",{a:"middle",w:700,s:10,f:"#3b82d6"})}</svg>`},
+cce(){const b=(x,t,s)=>`<rect x="${x}" y="10" width="96" height="60" rx="12" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>${T(x+48,36,t,{a:"middle",w:700,s:13})}${T(x+48,54,s,{a:"middle",f:"var(--mute)",s:10})}`;
+ return `<svg class="dia" viewBox="0 0 320 80" role="img" aria-label="As três provas do Concurso Completo">${b(4,"Ensino","dressage")}${b(112,"Fundo","corta-mato")}${b(220,"Obstáculos","saltos")}</svg>`},
+errors(){const b=(x,t,s,c)=>`<rect x="${x}" y="10" width="92" height="60" rx="12" fill="var(--card)" stroke="${c}" stroke-width="2.5"/>${T(x+46,36,t,{a:"middle",w:700,s:13})}${T(x+46,54,s,{a:"middle",w:700,s:12,f:c})}`;
+ return `<svg class="dia" viewBox="0 0 320 96" role="img" aria-label="Penalizações por erro de percurso no nível Preliminar">${b(4,"1.º erro","menos 0,5%","var(--gold)")}${b(114,"2.º erro","menos 1%","var(--gold)")}${b(224,"3.º erro","eliminado","var(--red)")}<path d="M98 40h14M208 40h14" stroke="var(--ink)" stroke-width="2"/>${T(160,90,"Erros de percurso numa prova de nível Preliminar",{a:"middle",f:"var(--mute)",s:10})}</svg>`}
+};
 
 /* ---------- Motor de perguntas ---------- */
 let run=null;
@@ -465,7 +642,7 @@ function answer(j){
  const ok=r.opts[j][1];r.res.push(ok);
  document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(r.opts[k][1])b.classList.add("good");else if(k===j)b.classList.add("bad")});
  const b=S.box[q.id]||0;S.box[q.id]=ok?Math.min(3,b+1):0;
- if(!S.days.includes(today()))S.days.push(today());save();
+ if(!S.days.includes(today()))S.days.push(today());S.log[today()]=(S.log[today()]||0)+1;save();
  const right=r.opts.find(o=>o[1])[0];
  $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}" role="status"><b>${ok?"Certo.":"A resposta certa: "+esc(right)+"."}</b>${esc(q.e||"")}${q.e?`<br><span class="mute">Fonte: ${SRC[q.s]}</span>`:""}</div>
  <button class="btn" data-next>${r.i+1<r.list.length?"Seguinte":"Ver resultado"}</button>`;
@@ -479,8 +656,8 @@ function finish(){
  app.innerHTML=`<section class="card" style="text-align:center"><p class="mute" style="margin:0">${esc(r.title)}</p><div class="big" style="margin:10px 0">${n}/${r.list.length}</div>
  <p style="margin:0 0 4px"><b>${p}%</b> em ${min} min</p><p class="mute" style="margin:0 0 16px">${p>=90?"Estás pronta para isto.":p>=70?"Bom ritmo. Revê as que falharam.":"Ainda há matéria por assentar. Lê o resumo do tema e repete."}</p>
  ${wrong.length?`<button class="btn" data-retry>Repetir as ${wrong.length} que falhei</button><div style="height:10px"></div>`:""}
- <button class="btn alt" data-go="${r.back}">Voltar</button></section>
- ${wrong.length?`<section class="card"><h3 style="margin-bottom:8px">Para rever</h3>${wrong.map(q=>`<p style="margin:10px 0"><b>${esc(q.q)}</b><br>${esc(q.k==="vf"?(q.a?"Verdadeiro":"Falso"):q.k==="mc"?q.o[0]:q.ans)}${q.e?". "+esc(q.e):""}</p>`).join("")}</section>`:""}`;
+ <button class="btn alt" data-quit>Voltar</button></section>
+ ${wrong.length?`<section class="card"><h3 style="margin-bottom:8px">Para rever</h3>${wrong.map(q=>`<p style="margin:10px 0"><b>${esc(q.k==="horse"?"Região do cavalo":q.k==="arena"?"Letra do picadeiro":q.k==="fig"?"Figura de picadeiro":q.q)}</b><br>${esc(q.k==="vf"?(q.a?"Verdadeiro":"Falso"):q.k==="mc"?q.o[0]:q.ans)}${q.e?". "+esc(q.e):""}</p>`).join("")}</section>`:""}`;
  run.wrong=wrong;window.scrollTo(0,0);
 }
 function smart(pool,n){ // primeiro as que ainda não sabes
@@ -488,25 +665,50 @@ function smart(pool,n){ // primeiro as que ainda não sabes
 
 /* ---------- Ecrãs ---------- */
 const V_={};
+const GOAL=20;
+const missed=()=>Q.filter(q=>S.box[q.id]===0);
+const seen=()=>Q.filter(q=>S.box[q.id]!==undefined).length;
+const FINDBOX=(v)=>`<form class="find" data-find><input id="fq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: ajudas naturais" aria-label="Escreve a tua dúvida" value="${esc(v||"")}"><button>Procurar</button></form>`;
 V_.hoje=()=>{
- const d=daysLeft(),o=overall(),next=THEMES.find(t=>mastery(t[0])<.8)||THEMES[0];
- app.innerHTML=`<section class="card"><h2 style="font-size:24px">5 minutos agora</h2><p class="mute" style="margin:6px 0 14px">10 perguntas, a começar pelas que ainda não sabes.</p><button class="btn" data-quick>Começar sessão rápida</button></section>
- <section class="card"><div class="row"><div class="grow"><b>Matéria dominada</b></div><b>${Math.round(o*100)}%</b></div><div class="bar" style="margin:8px 0 6px"><i style="width:${o*100}%"></i></div>
- <p class="mute" style="margin:0">${S.days.length?`Já estudaste em ${S.days.length} ${S.days.length===1?"dia":"dias"}.`:"Uma pergunta conta como dominada quando a acertas duas vezes seguidas."}</p></section>
+ const d=daysLeft(),o=overall(),next=THEMES.find(t=>mastery(t[0])<.8)||THEMES[0],n=S.log[today()]||0,m=missed().length;
+ app.innerHTML=`<section class="card"><h2 style="font-size:24px">5 minutos agora</h2><p class="mute" style="margin:6px 0 14px">10 perguntas, a começar pelas que ainda não sabes.</p><button class="btn" data-quick>Começar sessão rápida</button>
+ <div class="row" style="margin-top:16px"><div class="grow"><b>Hoje</b></div><span>${n>=GOAL?"Objetivo cumprido, "+n+" perguntas":n+" de "+GOAL+" perguntas"}</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,100*n/GOAL)}%;background:var(--gold)"></i></div></section>
+ ${m?`<section class="card"><div class="row"><div class="grow"><b>Os teus erros</b><br><span class="mute">${m} ${m===1?"pergunta":"perguntas"} por acertar</span></div><button class="btn alt" style="width:auto" data-missed>Rever</button></div></section>`:""}
+ <section class="card"><h2 style="font-size:22px;margin-bottom:10px">Tens uma dúvida?</h2>${CHAT_URL?`<button class="btn" data-chatopen style="margin-bottom:12px">Perguntar ao assistente</button><p class="mute" style="margin:0 0 8px">Ou procura uma palavra na matéria:</p>`:""}${FINDBOX()}<div class="chips">${["casco","pelagens","galope","limpeza","ração","orelhas"].map(c=>`<button data-chip="${c}">${c}</button>`).join("")}</div></section>
  <section class="card"><p class="mute" style="margin:0">Tema para hoje</p><h2 style="font-size:22px;margin:2px 0 4px">${esc(next[1])}</h2><p class="mute" style="margin:0 0 14px">${esc(next[2])}</p><button class="btn gold" data-theme="${next[0]}">Abrir tema</button></section>
+ <section class="card"><div class="row"><div class="grow"><b>Matéria dominada</b></div><b>${Math.round(o*100)}%</b></div><div class="bar" style="margin:8px 0 6px"><i style="width:${o*100}%"></i></div>
+ <p class="mute" style="margin:0">Já viste ${seen()} de ${Q.length} perguntas${S.days.length>1?", em "+S.days.length+" dias":""}. Uma pergunta fica dominada quando a acertas duas vezes seguidas.</p></section>
  <section class="card warn"><h3 style="font-size:19px;margin-bottom:6px">Duas perguntas com rasteira</h3><p style="margin:0">Em duas perguntas do teste modelo, a folha de correção não bate certo com o manual: se o passo é simétrico e se o corpo do cavalo se divide em cabeça e pescoço, tronco e membros. A app segue o manual. Confirma com o teu instrutor antes do exame.</p></section>
  <p class="mute" style="text-align:center">${d>1?`Faltam ${d} dias. Um tema por dia chega.`:d===1?"É amanhã. Faz um exame simulado e descansa.":d===0?"É hoje. Boa sorte!":"O exame já passou."}</p>`;
 };
+/* Tira-dúvidas: procura nos resumos e nas perguntas (sem IA, funciona sem rede) */
+const STOP=new Set("o a os as um uma uns umas de do da dos das em no na nos nas por para com sem que qual quais como onde quando quanto quantos quantas e ou se ao aos mais muito ser sao tem ter deve devem pode fazer faz isto este esta esse essa sobre entre the me diz explica porque quer dizer significa serve servem chama chamam".split(" "));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const toks=t=>norm(t).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>6?w.slice(0,6):w.replace(/s$/,""));
+const has=(set,w)=>{if(set.has(w))return true;if(w.length<4)return false;for(const x of set)if(x.length>=4&&(x.startsWith(w)||w.startsWith(x)))return true;return false};
+let KB=null;
+function kb(){if(KB)return KB;KB=[];
+ THEMES.forEach(t=>NOTES[t[0]].forEach(n=>KB.push({th:t[1],h:n[0],b:n[1],w:1.3})));
+ Q.forEach(q=>{if(q.k!=="vf"&&q.k!=="mc")return;const th=THEMES.find(t=>t[0]===q.t)[1];
+  KB.push({th,h:q.q,b:(q.k==="vf"?(q.a?"Verdadeiro. ":"Falso. "):q.o[0]+". ")+(q.e||""),w:1})});
+ const df={};KB.forEach(k=>{k.ht=new Set(toks(k.h));k.bt=new Set(toks(k.b));new Set([...k.ht,...k.bt]).forEach(w=>df[w]=(df[w]||0)+1)});KB.df=df;return KB}
+function search(text){const K=kb(),qs=[...new Set(toks(text))];if(!qs.length)return[];
+ return K.map(k=>{let sc=0,hit=0;qs.forEach(w=>{const idf=Math.log(1+K.length/(1+(K.df[w]||0)));if(has(k.ht,w)){sc+=2*idf;hit++}else if(has(k.bt,w)){sc+=idf;hit++}});
+  return{k,sc:sc*k.w*(hit===qs.length?1.6:1)}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.k)}
+function findView(text){const r=search(text);
+ app.innerHTML=`<button class="back" data-quit>Voltar</button><h2 style="font-size:26px;margin:10px 0 12px">Tira-dúvidas</h2>${FINDBOX(text)}
+ ${r.length?`<p class="mute">${r.length} ${r.length===1?"resultado":"resultados"} nos resumos e nas perguntas.</p>`+r.map(k=>`<section class="card hit"><span class="tag">${esc(k.th)}</span><b style="margin-top:6px">${esc(k.h)}</b>${esc(k.b)}</section>`).join("")
+ :`<section class="card"><b>Não encontrei nada sobre isso.</b><p style="margin:6px 0 0">Experimenta uma só palavra, por exemplo ferradura, feno ou serpentina. Se a dúvida continuar, aponta-a para perguntares ao teu instrutor.</p>${CHAT_URL?`<div style="height:12px"></div><button class="btn" data-chatopen>Perguntar ao assistente</button>`:""}</section>`}`;
+ window.scrollTo(0,0)}
 V_.temas=()=>{
  app.innerHTML=`<section class="card tlist">${THEMES.map(t=>{const m=mastery(t[0]);return `<button data-theme="${t[0]}"><span class="dot ${m>=.8?"ok":""}">${m>=.8?"★":Math.round(m*100)}</span><span class="grow"><b>${esc(t[1])}</b><span class="mute">${esc(t[2])}</span></span></button>`}).join("")}</section>
  <p class="mute" style="text-align:center">A estrela aparece quando dominas 80% do tema.</p>`;
 };
 function theme(id){
- const t=THEMES.find(x=>x[0]===id),n=byT(id).length;
- app.innerHTML=`<button class="back" data-go="temas">Todos os temas</button><h2 style="font-size:28px;margin:10px 0 4px">${esc(t[1])}</h2><p class="mute" style="margin:0">${n} perguntas, ${Math.round(mastery(id)*100)}% dominadas</p>
- <div style="height:12px"></div><button class="btn" data-tquiz="${id}">Treinar este tema</button>
- ${NOTES[id].map(x=>`<section class="card note"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></section>`).join("")}
- <button class="btn alt" data-tquiz="${id}">Treinar este tema</button>`;
+ const t=THEMES.find(x=>x[0]===id),n=byT(id).length,L=LESSON[id];
+ app.innerHTML=`<button class="back" data-quit>Voltar</button><h2 style="font-size:28px;margin:10px 0 4px">${esc(t[1])}</h2><p class="mute" style="margin:0">${L.length} explicações com desenhos, depois ${n} perguntas para treinar</p>
+ ${L.map((x,i)=>`<section class="card les"><p class="mute" style="margin:0 0 2px">${i+1} de ${L.length}</p><h3>${esc(x.h)}</h3>${x.f?`<div class="figbox">${FIG[x.f]()}</div>`:""}<p>${x.p}</p>${x.tip?`<p class="tip"><b>Truque</b> ${esc(x.tip)}</p>`:""}</section>`).join("")}
+ <button class="btn" data-tquiz="${id}">Treinar este tema</button><p class="mute" style="text-align:center">${Math.round(mastery(id)*100)}% dominado</p>`;
  window.scrollTo(0,0);
 }
 V_.jogos=()=>{
@@ -537,35 +739,78 @@ V_.reprise=()=>{
  <p class="mute">Este é o protocolo de 2024 que estava na pasta dos testes. A FEP revê as reprises de tempos a tempos: confirma com o teu instrutor que é esta a versão do teu exame.</p>`;
 };
 
+/* ---------- Assistente (precisa de internet; responde um modelo de IA com base no manual) ---------- */
+const CHAT_URL=(typeof window.SELA4_CHAT==="string"&&/^https:\/\//.test(window.SELA4_CHAT))?window.SELA4_CHAT.trim():"";
+let CH=[],chBusy=false;
+function chatView(){
+ document.body.classList.add("inrun");
+ app.innerHTML=`<button class="back" data-quit>Voltar</button><h2 style="font-size:26px;margin:10px 0 4px">Assistente</h2>
+ <p class="mute" style="margin:0">Responde com base no manual e nos resumos. É uma IA e pode enganar-se: se a resposta for estranha, confirma no tema ou com o teu instrutor.</p>
+ <div class="msgs" id="msgs" aria-live="polite">${CH.length?CH.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}${m.src&&m.src.length?`<small>Fontes: ${esc(m.src.join("; "))}</small>`:""}</div>`).join(""):`<div class="msg a">Olá! Pergunta-me qualquer coisa sobre a matéria da Sela 4. Por exemplo: como se pede o galope para a mão certa?</div>`}${chBusy?`<div class="msg a">A pensar…</div>`:""}</div>
+ <div class="chatbar"><form class="find" data-chat><input id="cq" type="text" enterkeyhint="send" autocomplete="off" maxlength="300" placeholder="Escreve a tua pergunta" aria-label="Pergunta para o assistente" ${chBusy?"disabled":""}><button ${chBusy?"disabled":""}>Enviar</button></form></div>`;
+ window.scrollTo(0,document.documentElement.scrollHeight);
+}
+async function ask(q){
+ if(chBusy||!q)return;const hist=CH.slice(-4).map(m=>({role:m.role,content:m.content}));
+ CH.push({role:"user",content:q});chBusy=true;chatView();
+ let out;
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+  const r=await fetch(CHAT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,h:hist}),signal:ctl.signal});clearTimeout(tm);
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.answer)out={content:j.answer,src:(j.sources||[]).map(x=>x.replace(/^Pergunta de treino: |^Resumo: /,"")).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)};
+  else if(r.status===429)out={content:"Muitas perguntas seguidas. Espera um minuto e tenta outra vez."};
+  else out={content:"O assistente não está disponível agora. Pode ter chegado ao limite gratuito de hoje. Entretanto, usa a procura por palavras na página Hoje."};
+ }catch(e){out={content:navigator.onLine===false?"Estás sem internet. O assistente só funciona com rede, mas a procura por palavras e os treinos funcionam na mesma.":"Não consegui chegar ao assistente. Tenta outra vez daqui a pouco."}}
+ CH.push(Object.assign({role:"assistant"},out));if(CH.length>40)CH=CH.slice(-40);chBusy=false;
+ if(history.state&&history.state.sub==="chat"){chatView();const i=$("#cq");if(i)i.focus({preventScroll:true})}
+}
 /* ---------- Navegação ---------- */
-function go(v){run=null;document.body.classList.remove("inrun");if(!V_[v])v="hoje";document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",false));
- const b=document.querySelector(`nav [data-go="${v}"]`);if(b)b.setAttribute("aria-current","page");
- if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);V_[v]();window.scrollTo(0,0)}
+const view=()=>{const h=location.hash.slice(1);return V_[h]?h:"hoje"};
+function render(){run=null;document.body.classList.remove("inrun");const v=view();
+ document.querySelectorAll("nav button").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ const st=history.state;if(st&&st.sub==="theme"&&THEMES.some(t=>t[0]===st.id)){theme(st.id);return}
+ if(st&&st.sub==="find"){findView(st.q);return}
+ if(st&&st.sub==="chat"&&CHAT_URL){chatView();return}
+ V_[v]();window.scrollTo(0,0)}
+function go(v){if(!V_[v])v="hoje";if(view()===v&&!(history.state&&history.state.sub)&&location.hash){render();return}
+ try{history.pushState(null,"","#"+v)}catch(e){location.hash=v}render()}
+function sub(state){try{if(history.state&&history.state.sub==="run"&&state.sub==="run")return;history.pushState(state,"",location.href)}catch(e){}}
+function closeSub(){if(history.state&&history.state.sub){history.back()}else render()}
+addEventListener("popstate",render);
+function examList(){const h=pick(Q.filter(q=>q.k==="horse"),6),a=pick(Q.filter(q=>q.k==="arena"),3),f=pick(Q.filter(q=>q.k==="fig"),3);
+ let rest=[];THEMES.forEach(t=>{rest=rest.concat(pick(Q.filter(q=>q.t===t[0]&&(q.k==="vf"||q.k==="mc")),["man","seg","aju","and"].includes(t[0])?3:2))});
+ return h.concat(shuf(rest),a,f)}
+function begin(list,title,mode,back){if(!list.length)return;sub({sub:"run"});start(list,title,mode,back)}
 document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.go)go(d.go);
- else if("quick" in d)start(smart(Q,10),"Sessão rápida","quick","hoje");
- else if(d.theme)theme(d.theme);
- else if(d.tquiz)start(smart(byT(d.tquiz),Math.min(12,byT(d.tquiz).length)),THEMES.find(t=>t[0]===d.tquiz)[1],"theme","temas");
- else if(d.game){const k=d.game,pool=Q.filter(q=>q.k===k);start(k==="vf"?smart(pool,15):shuf(pool).slice(0,12),{horse:"Regiões do cavalo",arena:"Letras do picadeiro",fig:"Figuras de picadeiro",vf:"Verdadeiro ou falso"}[k],"game","jogos")}
- else if("exam" in d){const h=pick(Q.filter(q=>q.k==="horse"),6),a=pick(Q.filter(q=>q.k==="arena"),3),f=pick(Q.filter(q=>q.k==="fig"),3);
-  let rest=[];THEMES.forEach(t=>{rest=rest.concat(pick(Q.filter(q=>q.t===t[0]&&(q.k==="vf"||q.k==="mc")),t[0]==="man"||t[0]==="seg"||t[0]==="aju"||t[0]==="and"?3:2))});
-  start(h.concat(pick(rest,28),a,f),"Exame simulado","exam","exame")}
- else if("model" in d)start(shuf(Q.filter(q=>q.s==="T")),"Teste modelo","model","exame");
+ const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(d.go){if(run||(history.state&&history.state.sub)){const v=d.go;const done=()=>{removeEventListener("popstate",done);go(v)};
+   if(history.state&&history.state.sub){addEventListener("popstate",done);history.back()}else go(v)}else go(d.go)}
+ else if("quick" in d)begin(smart(Q,10),"Sessão rápida","quick","hoje");
+ else if("missed" in d)begin(shuf(missed()).slice(0,15),"Os teus erros","missed","hoje");
+ else if(d.chip){sub({sub:"find",q:d.chip});findView(d.chip)}
+ else if("chatopen" in d){if(history.state&&history.state.sub){try{history.replaceState({sub:"chat"},"",location.href)}catch(x){}}else sub({sub:"chat"});chatView()}
+ else if(d.theme){sub({sub:"theme",id:d.theme});theme(d.theme)}
+ else if(d.tquiz)begin(smart(byT(d.tquiz),Math.min(12,byT(d.tquiz).length)),THEMES.find(t=>t[0]===d.tquiz)[1],"theme","temas");
+ else if(d.game){const k=d.game,pool=Q.filter(q=>q.k===k);begin(k==="vf"?smart(pool,15):shuf(pool).slice(0,12),{horse:"Regiões do cavalo",arena:"Letras do picadeiro",fig:"Figuras de picadeiro",vf:"Verdadeiro ou falso"}[k],"game","jogos")}
+ else if("exam" in d)begin(examList(),"Exame simulado","exam","exame");
+ else if("model" in d)begin(shuf(Q.filter(q=>q.s==="T")),"Teste modelo","model","exame");
  else if(d.ans!==undefined)answer(+d.ans);
  else if("next" in d){run.i++;run.i<run.list.length?show():finish()}
  else if("retry" in d)start(shuf(run.wrong),"Repetição",run.mode,run.back);
- else if("quit" in d)go(run?run.back:"hoje");
+ else if("quit" in d)closeSub();
  else if(d.p3){p3i=Math.max(0,Math.min(P3.length-1,p3i+ +d.p3));V_.reprise()}
  else if(d.p3go!==undefined){p3i=+d.p3go;V_.reprise();window.scrollTo(0,0)}
 });
-addEventListener("hashchange",()=>go(location.hash.slice(1)));
+document.addEventListener("submit",e=>{const c=e.target.closest("[data-chat]");if(c){e.preventDefault();ask(c.querySelector("input").value.trim());return}
+ const f=e.target.closest("[data-find]");if(!f)return;e.preventDefault();const q=f.querySelector("input").value.trim();if(!q)return;
+ if(history.state&&history.state.sub==="find"){try{history.replaceState({sub:"find",q},"",location.href)}catch(x){}}else sub({sub:"find",q});findView(q)});
+if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$|pages\.dev$/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
 /* roseta e contagem */
 (function(){let p="";for(let i=0;i<14;i++){const a=i*Math.PI*2/14;p+=`<circle cx="${(46+33*Math.cos(a)).toFixed(1)}" cy="${(44+33*Math.sin(a)).toFixed(1)}" r="9"/>`}$("#petals").innerHTML=p;
  const d=daysLeft();$("#dleft").textContent=d>=0?d:"✓";$("#dlab").textContent=d===1?"dia":d>=0?"dias":"";
  $("#sub").textContent=d>0?"Exame a 9 de janeiro":d===0?"O exame é hoje":"Exame feito"})();
-go(location.hash.slice(1)||"hoje");
+render();
 </script>
 </body>
 </html>
